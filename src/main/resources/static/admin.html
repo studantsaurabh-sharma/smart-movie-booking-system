@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Admin Movies | CineMagic
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css" />
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <script defer
+            src="script.js"></script>
+</head>
+
+<body data-require-admin="true">
+
+<!-- ORBS -->
+
+<div class="orb-bg">
+
+    <div class="orb orb-1"></div>
+
+    <div class="orb orb-2"></div>
+
+    <div class="orb orb-3"></div>
+
+</div>
+
+<!-- PAGE -->
+
+<div class="container">
+
+    <div class="page-shell">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+
+                <div class="sidebar-title">
+                    🎬 CineMagic
+                </div>
+
+                <div class="sidebar-subtitle">
+                    Movie Management
+                </div>
+
+            </div>
+
+            <div class="sidebar-nav">
+
+                <a href="admin.html"
+                   class="sidebar-link">
+
+                        <span>
+                            📊 Dashboard
+                        </span>
+
+                </a>
+
+                <a href="admin-users.html"
+                   class="sidebar-link">
+
+                        <span>
+                            👥 Users
+                        </span>
+
+                </a>
+
+                <a href="admin-bookings.html"
+                   class="sidebar-link">
+
+                        <span>
+                            🎟 Bookings
+                        </span>
+
+                </a>
+
+                <a href="admin-movies.html"
+                   class="sidebar-link active">
+
+                        <span>
+                            🎬 Movies
+                        </span>
+
+                </a>
+
+                <a href="admin-shows.html"
+                   class="sidebar-link">
+
+                        <span>
+                            📅 Shows
+                        </span>
+
+                </a>
+
+                <a href="movies.html"
+                   class="sidebar-link">
+
+                        <span>
+                            🌐 Public Site
+                        </span>
+
+                </a>
+
+            </div>
+
+            <div class="sidebar-footer">
+
+                Logged in as:
+                <strong data-user-name>
+                    Admin
+                </strong>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN -->
+
+        <main class="content-shell">
+
+            <!-- HERO -->
+
+            <section class="dashboard-hero">
+
+                <div class="hero-panel">
+
+                    <div class="hero-kicker">
+                        MOVIE MANAGEMENT
+                    </div>
+
+                    <div class="hero-title">
+                        Manage Your Movie Catalog
+                    </div>
+
+                    <div class="hero-desc">
+
+                        Add, update, delete and manage movies with a clean modern admin dashboard.
+
+                    </div>
+
+                    <div class="hero-actions">
+
+                        <button class="btn btn-primary"
+                                onclick="scrollToForm()">
+
+                            Add Movie
+
+                        </button>
+
+                        <button class="btn btn-outline"
+                                onclick="refreshMovies()">
+
+                            Refresh
+
+                        </button>
+
+                        <button class="btn cancel-btn"
+                                onclick="logout()">
+
+                            Logout
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-panel">
+
+                    <div class="panel-title mb-2">
+
+                        Quick Information
+
+                    </div>
+
+                    <div class="metrics-list">
+
+                        <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Admin
+                                </span>
+
+                            <span class="metric-value"
+                                  data-user-name>
+
+                                    Admin
+
+                                </span>
+
+                        </div>
+
+                        <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Role
+                                </span>
+
+                            <span class="badge badge-warning">
+
+                                    ADMIN
+
+                                </span>
+
+                        </div>
+
+                        <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Backend
+                                </span>
+
+                            <span class="badge badge-success">
+
+                                    Connected
+
+                                </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Total Movies
+                    </div>
+
+                    <div class="stat-value"
+                         id="totalMovies">
+
+                        0
+
+                    </div>
+
+                    <div class="stat-meta">
+
+                        Movies currently available
+
+                    </div>
+
+                    <div class="stat-accent">
+
+                        🎬 Active Catalog
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Languages
+                    </div>
+
+                    <div class="stat-value"
+                         id="languageCount">
+
+                        0
+
+                    </div>
+
+                    <div class="stat-meta">
+
+                        Movie languages available
+
+                    </div>
+
+                    <div class="stat-accent">
+
+                        🌐 Languages
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Genres
+                    </div>
+
+                    <div class="stat-value"
+                         id="genreCount">
+
+                        0
+
+                    </div>
+
+                    <div class="stat-meta">
+
+                        Total categories
+
+                    </div>
+
+                    <div class="stat-accent">
+
+                        🎭 Genres
+
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Status
+                    </div>
+
+                    <div class="stat-value">
+
+                        Live
+
+                    </div>
+
+                    <div class="stat-meta">
+
+                        Connected with backend
+
+                    </div>
+
+                    <div class="stat-accent">
+
+                        ⚡ Running
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- MAIN GRID -->
+
+            <section class="analytics-grid">
+
+                <!-- FORM -->
+
+                <div class="panel">
+
+                    <div class="panel-head">
+
+                        <div>
+
+                            <div class="panel-title"
+                                 id="formTitle">
+
+                                Add New Movie
+
+                            </div>
+
+                            <div class="panel-subtitle">
+
+                                Create or update movie entries
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="panel-body">
+
+                        <form id="movieForm">
+
+                            <div class="form-grid">
+
+                                <div class="form-col-1">
+
+                                    <label>
+                                        Movie Title
+                                    </label>
+
+                                    <input type="text"
+                                           id="title"
+                                           placeholder="Movie title"
+                                           required>
+
+                                </div>
+
+                                <div class="form-col-1">
+
+                                    <label>
+                                        Genre
+                                    </label>
+
+                                    <input type="text"
+                                           id="genre"
+                                           placeholder="Action, Drama"
+                                           required>
+
+                                </div>
+
+                                <div class="form-col-1">
+
+                                    <label>
+                                        Language
+                                    </label>
+
+                                    <input type="text"
+                                           id="language"
+                                           placeholder="Hindi, English"
+                                           required>
+
+                                </div>
+
+                                <div class="form-col-1">
+
+                                    <label>
+                                        Duration
+                                    </label>
+
+                                    <input type="number"
+                                           id="duration"
+                                           placeholder="150"
+                                           min="1"
+                                           required>
+
+                                </div>
+
+                                <div class="form-col-2">
+
+                                    <label>
+                                        Description
+                                    </label>
+
+                                    <textarea id="description"
+                                              placeholder="Movie description"
+                                              required></textarea>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-actions">
+
+                                <button type="submit"
+                                        class="btn btn-primary"
+                                        id="submitBtn">
+
+                                    Add Movie
+
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-outline hidden"
+                                        id="cancelEditBtn"
+                                        onclick="cancelEdit()">
+
+                                    Cancel Edit
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <!-- MOVIES -->
+
+                <div class="panel">
+
+                    <div class="panel-head">
+
+                        <div>
+
+                            <div class="panel-title">
+
+                                Movies Catalog
+
+                            </div>
+
+                            <div class="panel-subtitle">
+
+                                Search, edit and delete movies
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="panel-body">
+
+                        <div class="search-bar">
+
+                            <input type="text"
+                                   id="searchInput"
+                                   placeholder="Search movies..."
+                                   oninput="filterMovies()">
+
+                            <button class="btn btn-outline"
+                                    onclick="refreshMovies()">
+
+                                Refresh
+
+                            </button>
+
+                        </div>
+
+                        <div id="moviesContainer"
+                             class="movies-grid">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script>
+
+    let allMovies = [];
+
+    let editingMovieId = null;
+
+    function scrollToForm() {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+    async function refreshMovies() {
+
+        try {
+
+            const movies = await fetchMovies();
+
+            allMovies = movies || [];
+
+            renderMovies(allMovies);
+
+            updateStats(allMovies);
+
+        } catch (error) {
+
+            showError(
+                "Failed to load movies"
+            );
+
+        }
+
+    }
+
+    function updateStats(movies) {
+
+        renderCount(
+            "#totalMovies",
+            movies.length
+        );
+
+        const genres = new Set();
+
+        const languages = new Set();
+
+        movies.forEach(movie => {
+
+            if (movie.genre) {
+                genres.add(movie.genre);
+            }
+
+            if (movie.language) {
+                languages.add(movie.language);
+            }
+
+        });
+
+        renderCount(
+            "#genreCount",
+            genres.size
+        );
+
+        renderCount(
+            "#languageCount",
+            languages.size
+        );
+
+    }
+
+    function renderMovies(movies) {
+
+        const container =
+            document.getElementById(
+                "moviesContainer"
+            );
+
+        if (!movies.length) {
+
+            container.innerHTML = `
+                <div class="no-data">
+                    <div class="empty-icon">
+                        🎬
+                    </div>
+
+                    No movies found
+                </div>
+            `;
+
+            return;
+
+        }
+
+        container.innerHTML =
+            movies.map(movie => `
+
+            <div class="movie-card">
+
+                <div class="movie-poster">
+                    🎥
+                </div>
+
+                <div class="movie-title">
+                    ${escapeHtml(movie.title || "")}
+                </div>
+
+                <div class="movie-info">
+                    <span>
+                        ${escapeHtml(movie.genre || "N/A")}
+                    </span>
+
+                    <span>
+                        ${movie.duration || 0} min
+                    </span>
+                </div>
+
+                <div class="movie-info">
+                    <span class="movie-genre">
+                        ${escapeHtml(movie.language || "N/A")}
+                    </span>
+                </div>
+
+                <p class="text-muted mt-2">
+                    ${shortText(movie.description || "", 120)}
+                </p>
+
+                <div class="quick-actions mt-2">
+
+                    <button class="btn btn-outline"
+                            onclick='startEdit(${JSON.stringify(movie)})'>
+
+                        Edit
+
+                    </button>
+
+                    <button class="btn cancel-btn"
+                            onclick="removeMovie(${movie.id})">
+
+                        Delete
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `).join("");
+
+    }
+
+    function filterMovies() {
+
+        const query =
+            document.getElementById(
+                "searchInput"
+            ).value.toLowerCase();
+
+        if (!query) {
+
+            renderMovies(allMovies);
+
+            return;
+
+        }
+
+        const filtered =
+            allMovies.filter(movie => {
+
+                return (
+                    (movie.title || "")
+                    .toLowerCase()
+                    .includes(query)
+
+                    ||
+
+                    (movie.genre || "")
+                    .toLowerCase()
+                    .includes(query)
+
+                    ||
+
+                    (movie.language || "")
+                    .toLowerCase()
+                    .includes(query)
+                );
+
+            });
+
+        renderMovies(filtered);
+
+    }
+
+    function startEdit(movie) {
+
+        editingMovieId = movie.id;
+
+        setText(
+            "#formTitle",
+            "Edit Movie"
+        );
+
+        setText(
+            "#submitBtn",
+            "Update Movie"
+        );
+
+        document.getElementById(
+            "cancelEditBtn"
+        ).classList.remove(
+            "hidden"
+        );
+
+        document.getElementById(
+            "title"
+        ).value = movie.title || "";
+
+        document.getElementById(
+            "genre"
+        ).value = movie.genre || "";
+
+        document.getElementById(
+            "language"
+        ).value = movie.language || "";
+
+        document.getElementById(
+            "duration"
+        ).value = movie.duration || "";
+
+        document.getElementById(
+            "description"
+        ).value = movie.description || "";
+
+        scrollToForm();
+
+    }
+
+    function cancelEdit() {
+
+        editingMovieId = null;
+
+        document.getElementById(
+            "movieForm"
+        ).reset();
+
+        setText(
+            "#formTitle",
+            "Add New Movie"
+        );
+
+        setText(
+            "#submitBtn",
+            "Add Movie"
+        );
+
+        document.getElementById(
+            "cancelEditBtn"
+        ).classList.add(
+            "hidden"
+        );
+
+    }
+
+    async function removeMovie(id) {
+
+        const ok = confirm(
+            "Delete this movie?"
+        );
+
+        if (!ok) return;
+
+        try {
+
+            await deleteMovie(id);
+
+            showSuccess(
+                "Movie deleted"
+            );
+
+            refreshMovies();
+
+        } catch (error) {
+
+            showError(
+                error.message
+            );
+
+        }
+
+    }
+
+    document.getElementById(
+        "movieForm"
+    ).addEventListener(
+        "submit",
+        async (e) => {
+
+            e.preventDefault();
+
+            const movie = {
+
+                title:
+                    document.getElementById(
+                        "title"
+                    ).value.trim(),
+
+                genre:
+                    document.getElementById(
+                        "genre"
+                    ).value.trim(),
+
+                language:
+                    document.getElementById(
+                        "language"
+                    ).value.trim(),
+
+                duration:
+                    parseInt(
+                        document.getElementById(
+                            "duration"
+                        ).value,
+                        10
+                    ),
+
+                description:
+                    document.getElementById(
+                        "description"
+                    ).value.trim()
+
+            };
+
+            try {
+
+                if (editingMovieId) {
+
+                    await updateMovie(
+                        editingMovieId,
+                        movie
+                    );
+
+                    showSuccess(
+                        "Movie updated"
+                    );
+
+                } else {
+
+                    await createMovie(
+                        movie
+                    );
+
+                    showSuccess(
+                        "Movie added"
+                    );
+
+                }
+
+                cancelEdit();
+
+                refreshMovies();
+
+            } catch (error) {
+
+                showError(
+                    error.message
+                );
+
+            }
+
+        }
+    );
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        () => {
+
+            refreshMovies();
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

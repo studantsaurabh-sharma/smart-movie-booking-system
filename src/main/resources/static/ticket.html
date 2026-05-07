@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Movie Ticket | CineMagic
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css" />
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <script defer
+            src="script.js"></script>
+
+</head>
+
+<body data-require-login="true">
+
+<!-- ORBS -->
+
+<div class="orb-bg">
+
+    <div class="orb orb-1"></div>
+
+    <div class="orb orb-2"></div>
+
+    <div class="orb orb-3"></div>
+
+</div>
+
+<!-- PAGE -->
+
+<div class="container">
+
+    <!-- NAVBAR -->
+
+    <nav class="top-navbar glass-card">
+
+        <div class="brand-area">
+
+            <div class="brand-logo">
+                🎟
+            </div>
+
+            <div>
+
+                <div class="brand-title">
+                    CineMagic
+                </div>
+
+                <div class="brand-subtitle">
+                    Digital Movie Ticket
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="nav-actions">
+
+            <button class="btn btn-outline"
+                    onclick="window.location.href='my-bookings.html'">
+
+                ← My Bookings
+
+            </button>
+
+            <button class="btn cancel-btn"
+                    onclick="logout()">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="dashboard-hero mt-3">
+
+        <div class="hero-panel">
+
+            <div class="hero-kicker">
+                DIGITAL TICKET
+            </div>
+
+            <div class="hero-title">
+
+                Your Booking Is Confirmed
+
+            </div>
+
+            <div class="hero-desc">
+
+                Show this ticket at the theatre entrance
+                to access your booked movie seats.
+
+            </div>
+
+            <div class="hero-actions">
+
+                <button class="btn btn-primary"
+                        onclick="window.print()">
+
+                    Print Ticket
+
+                </button>
+
+                <button class="btn btn-outline"
+                        onclick="window.location.href='movies.html'">
+
+                    Browse Movies
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TICKET -->
+
+    <section class="panel mt-3">
+
+        <div class="panel-body">
+
+            <div class="ticket-layout">
+
+                <div class="ticket-left">
+
+                    <div class="ticket-logo">
+                        🎬 CineMagic
+                    </div>
+
+                    <div class="ticket-movie"
+                         id="movieTitle">
+
+                        Movie Name
+
+                    </div>
+
+                    <div class="ticket-meta-grid">
+
+                        <div class="ticket-meta">
+
+                                <span>
+                                    Booking ID
+                                </span>
+
+                            <strong id="bookingId">
+                                #
+                            </strong>
+
+                        </div>
+
+                        <div class="ticket-meta">
+
+                                <span>
+                                    Seats
+                                </span>
+
+                            <strong id="seatNumbers">
+                                A1, A2
+                            </strong>
+
+                        </div>
+
+                        <div class="ticket-meta">
+
+                                <span>
+                                    Amount
+                                </span>
+
+                            <strong id="ticketPrice">
+                                ₹0
+                            </strong>
+
+                        </div>
+
+                        <div class="ticket-meta">
+
+                                <span>
+                                    Status
+                                </span>
+
+                            <strong class="success-text">
+                                CONFIRMED
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="ticket-divider"></div>
+
+                <div class="ticket-right">
+
+                    <div class="qr-placeholder">
+
+                        🎟
+
+                    </div>
+
+                    <div class="text-muted mt-2">
+
+                        Scan at theatre entry
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script>
+
+    function loadTicket() {
+
+        const ticketData =
+            JSON.parse(
+                localStorage.getItem(
+                    "latestTicket"
+                ) || "{}"
+            );
+
+        setText(
+            "#movieTitle",
+            ticketData.movieTitle || "Movie"
+        );
+
+        setText(
+            "#bookingId",
+            `#${ticketData.id || "-"}`
+        );
+
+        setText(
+            "#seatNumbers",
+            (ticketData.seatNumbers || []).join(", ")
+        );
+
+        setText(
+            "#ticketPrice",
+            formatCurrency(
+                ticketData.totalPrice || 0
+            )
+        );
+
+    }
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        () => {
+
+            loadTicket();
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

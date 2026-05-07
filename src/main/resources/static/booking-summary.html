@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Booking Summary | CineMagic
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css" />
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <script defer
+            src="script.js"></script>
+
+</head>
+
+<body data-require-login="true">
+
+<!-- ORBS -->
+
+<div class="orb-bg">
+
+    <div class="orb orb-1"></div>
+
+    <div class="orb orb-2"></div>
+
+    <div class="orb orb-3"></div>
+
+</div>
+
+<!-- PAGE -->
+
+<div class="container">
+
+    <!-- NAVBAR -->
+
+    <nav class="top-navbar glass-card">
+
+        <div class="brand-area">
+
+            <div class="brand-logo">
+                🎬
+            </div>
+
+            <div>
+
+                <div class="brand-title">
+                    CineMagic
+                </div>
+
+                <div class="brand-subtitle">
+                    Booking Summary
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="nav-actions">
+
+            <div class="badge badge-info">
+
+                👋
+                <span data-user-name>
+                        User
+                    </span>
+
+            </div>
+
+            <button class="btn btn-outline"
+                    onclick="goBack()">
+
+                ← Seats
+
+            </button>
+
+            <button class="btn ticket-btn"
+                    onclick="window.location.href='my-bookings.html'">
+
+                My Bookings
+
+            </button>
+
+            <button class="btn cancel-btn"
+                    onclick="logout()">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="dashboard-hero mt-3">
+
+        <div class="hero-panel">
+
+            <div class="hero-kicker">
+                BOOKING SUMMARY
+            </div>
+
+            <div class="hero-title">
+
+                Confirm Your Booking
+
+            </div>
+
+            <div class="hero-desc">
+
+                Review selected seats,
+                verify booking details,
+                and complete payment securely.
+
+            </div>
+
+            <div class="hero-actions">
+
+                <button class="btn btn-primary"
+                        onclick="scrollToPayment()">
+
+                    Continue Payment
+
+                </button>
+
+                <button class="btn btn-outline"
+                        onclick="goBack()">
+
+                    Edit Seats
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-panel">
+
+            <div class="panel-title mb-2">
+
+                Booking Status
+
+            </div>
+
+            <div class="metrics-list">
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Selected Seats
+                        </span>
+
+                    <span class="metric-value"
+                          id="selectedSeatCount">
+
+                            0
+
+                        </span>
+
+                </div>
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Payment
+                        </span>
+
+                    <span class="badge badge-warning">
+
+                            Pending
+
+                        </span>
+
+                </div>
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Security
+                        </span>
+
+                    <span class="badge badge-success">
+
+                            Secure Checkout
+
+                        </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MAIN -->
+
+    <section class="analytics-grid mt-3"
+             style="align-items:start;">
+
+        <!-- SUMMARY -->
+
+        <div class="panel">
+
+            <div class="panel-head">
+
+                <div>
+
+                    <div class="panel-title">
+                        Booking Details
+                    </div>
+
+                    <div class="panel-subtitle">
+                        Verify your selected booking information
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="panel-body">
+
+                <!-- SHOW -->
+
+                <div class="summary-card">
+
+                    <div class="metric-row">
+
+                            <span class="metric-label">
+                                Show ID
+                            </span>
+
+                        <span class="metric-value"
+                              id="showIdText">
+
+                                -
+
+                            </span>
+
+                    </div>
+
+                </div>
+
+                <!-- TOTAL SEATS -->
+
+                <div class="summary-card mt-2">
+
+                    <div class="metric-row">
+
+                            <span class="metric-label">
+                                Total Seats
+                            </span>
+
+                        <span class="metric-value"
+                              id="totalSeats">
+
+                                0
+
+                            </span>
+
+                    </div>
+
+                </div>
+
+                <!-- SEATS -->
+
+                <div class="summary-card mt-2">
+
+                    <div class="panel-title"
+                         style="font-size:1rem; margin-bottom:1rem;">
+
+                        Selected Seats
+
+                    </div>
+
+                    <div id="seatList"
+                         class="seat-list">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PAYMENT -->
+
+        <div class="panel"
+             id="paymentSection">
+
+            <div class="panel-head">
+
+                <div>
+
+                    <div class="panel-title">
+                        Payment Checkout
+                    </div>
+
+                    <div class="panel-subtitle">
+                        Complete payment to confirm booking
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="panel-body">
+
+                <!-- PRICE -->
+
+                <div class="price-box">
+
+                    <div class="price-label">
+                        Total Amount
+                    </div>
+
+                    <div class="price"
+                         id="totalPrice">
+
+                        ₹0
+
+                    </div>
+
+                </div>
+
+                <!-- METHODS -->
+
+                <div class="payment-methods">
+
+                    <div class="payment-option active">
+
+                        <h4>
+                            💳 Demo Card Payment
+                        </h4>
+
+                        <p class="text-muted mt-1">
+
+                            Secure mock payment integration
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- ACTION -->
+
+                <button class="btn btn-primary"
+                        style="width:100%;"
+                        onclick="confirmBooking()">
+
+                    Confirm & Pay
+
+                </button>
+
+                <!-- MESSAGE -->
+
+                <div id="messageBox"
+                     class="mt-3">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script>
+
+    const API_BASE = "/api";
+
+    const selectedSeats =
+        getSelectedSeats();
+
+    const showId =
+        getSelectedShow();
+
+    const token =
+        getToken();
+
+    const seatPrice = 250;
+
+    let bookingId = null;
+
+    function scrollToPayment() {
+
+        document.getElementById(
+            "paymentSection"
+        ).scrollIntoView({
+
+            behavior: "smooth"
+
+        });
+
+    }
+
+    function renderMessage(type, text) {
+
+        const box =
+            document.getElementById(
+                "messageBox"
+            );
+
+        box.innerHTML = `
+            <div class="badge badge-${type === "success" ? "success" : "danger"}"
+                 style="width:100%; justify-content:center; padding:1rem;">
+
+                ${text}
+
+            </div>
+        `;
+
+    }
+
+    function loadSummary() {
+
+        if (!selectedSeats.length) {
+
+            renderMessage(
+                "error",
+                "No seats selected"
+            );
+
+            setTimeout(() => {
+
+                window.location.href =
+                    "seat-selection.html";
+
+            }, 1500);
+
+            return;
+
+        }
+
+        setText(
+            "#showIdText",
+            showId || "-"
+        );
+
+        renderCount(
+            "#selectedSeatCount",
+            selectedSeats.length
+        );
+
+        renderCount(
+            "#totalSeats",
+            selectedSeats.length
+        );
+
+        const seatList =
+            document.getElementById(
+                "seatList"
+            );
+
+        seatList.innerHTML =
+            selectedSeats.map(seat => `
+
+            <span class="seat-badge">
+
+                ${escapeHtml(seat.seatNumber)}
+
+            </span>
+
+        `).join("");
+
+        const total =
+            selectedSeats.length *
+            seatPrice;
+
+        setText(
+            "#totalPrice",
+            formatCurrency(total)
+        );
+
+    }
+
+    async function confirmBooking() {
+
+        if (!token) {
+
+            renderMessage(
+                "error",
+                "Please login first"
+            );
+
+            setTimeout(() => {
+
+                window.location.href =
+                    "index.html";
+
+            }, 1500);
+
+            return;
+
+        }
+
+        try {
+
+            // =========================
+            // CREATE BOOKING
+            // =========================
+
+            const bookingRequest = {
+
+                showId:
+                    parseInt(showId),
+
+                seatIds:
+                    selectedSeats.map(
+                        seat => seat.id
+                    )
+
+            };
+
+            const bookingResponse =
+                await fetch(
+                    `${API_BASE}/bookings/create`,
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json",
+
+                            "Authorization":
+                                `Bearer ${token}`
+
+                        },
+
+                        body: JSON.stringify(
+                            bookingRequest
+                        )
+
+                    }
+                );
+
+            const bookingData =
+                await bookingResponse.json();
+
+            if (!bookingResponse.ok) {
+
+                renderMessage(
+                    "error",
+                    bookingData.message || "Booking failed"
+                );
+
+                return;
+
+            }
+
+            bookingId =
+                bookingData.id ||
+                bookingData.bookingId;
+
+            if (!bookingId) {
+
+                renderMessage(
+                    "error",
+                    "Booking ID missing"
+                );
+
+                return;
+
+            }
+
+            // =========================
+            // PAYMENT
+            // =========================
+
+            const paymentResponse =
+                await fetch(
+                    `${API_BASE}/bookings/pay/${bookingId}`,
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json",
+
+                            "Authorization":
+                                `Bearer ${token}`
+
+                        },
+
+                        body: JSON.stringify({
+
+                            paymentMethod:
+                                "CARD",
+
+                            paymentStatus:
+                                "SUCCESS"
+
+                        })
+
+                    }
+                );
+
+            const paymentData =
+                await paymentResponse.json();
+
+            if (!paymentResponse.ok) {
+
+                renderMessage(
+                    "error",
+                    paymentData.message || "Payment failed"
+                );
+
+                return;
+
+            }
+
+            // =========================
+            // SUCCESS
+            // =========================
+
+            renderMessage(
+                "success",
+                "Payment successful! Booking confirmed."
+            );
+
+            clearSelection();
+
+            setTimeout(() => {
+
+                window.location.href =
+                    "my-bookings.html";
+
+            }, 1500);
+
+        } catch (error) {
+
+            renderMessage(
+                "error",
+                error.message || "Something went wrong"
+            );
+
+        }
+
+    }
+
+    function goBack() {
+
+        window.location.href =
+            "seat-selection.html";
+
+    }
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        () => {
+
+            loadSummary();
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineMagic | Sign In</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script src="script.js"></script>
+</head>
+
+<body>
+<div class="orb-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+</div>
+
+<main class="container" style="min-height:100vh; display:grid; grid-template-columns:1fr 0.9fr; gap:2rem; align-items:center;">
+    <section>
+        <div class="badge badge-warning mb-3" style="padding:0.8rem 1rem; font-size:0.95rem;">
+            🎬 Smart Movie Booking Platform
+        </div>
+
+        <h1 style="text-align:left; max-width:650px; line-height:0.95;">
+            Experience Movies
+            <br>
+            <span style="color:#ffb347;">Like Never Before</span>
+        </h1>
+
+        <p class="text-muted mt-3" style="max-width:560px; line-height:1.9; font-size:1.05rem;">
+            Discover movies, reserve seats, complete bookings, and manage cinema experiences with a modern movie booking platform.
+        </p>
+
+        <div class="quick-actions mt-3">
+            <div class="badge badge-success">⚡ Fast Booking</div>
+            <div class="badge badge-info">🎟 Live Shows</div>
+            <div class="badge badge-primary">🔒 Secure Login</div>
+        </div>
+    </section>
+
+    <section>
+        <div class="glass-card" style="max-width:540px; margin-left:auto;">
+            <div class="admin-tabs" style="margin-bottom:2rem;">
+                <button type="button" class="tab-btn active" id="loginTab">Sign In</button>
+                <button type="button" class="tab-btn" id="registerTab">Create Account</button>
+            </div>
+
+            <div id="loginPanel" class="tab-content active">
+                <h2>Welcome Back</h2>
+                <p class="text-muted mb-3">Login to continue your booking journey.</p>
+
+                <form id="loginForm">
+                    <div class="form-grid">
+                        <div class="form-col-2">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-col-2">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">Sign In</button>
+                    </div>
+                </form>
+
+                <div id="loginMessage" class="mt-2"></div>
+
+                <p class="field-hint mt-2">
+                    Users go to movie catalog. Admins go to management dashboard.
+                </p>
+            </div>
+
+            <div id="registerPanel" class="tab-content">
+                <h2>Create Account</h2>
+                <p class="text-muted mb-3">Register and start booking instantly.</p>
+
+                <form id="registerForm">
+                    <div class="form-grid">
+                        <div class="form-col-2">
+                            <label>Name</label>
+                            <input type="text" id="registerName" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-col-2">
+                            <label>Email</label>
+                            <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-col-2">
+                            <label>Password</label>
+                            <input type="password" id="registerPassword" placeholder="Create password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">Create Account</button>
+                    </div>
+                </form>
+
+                <div id="registerMessage" class="mt-2"></div>
+
+                <p class="field-hint mt-2">
+                    New accounts are created with USER role.
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    function switchTab(tab) {
+        const loginTab = document.getElementById("loginTab");
+        const registerTab = document.getElementById("registerTab");
+        const loginPanel = document.getElementById("loginPanel");
+        const registerPanel = document.getElementById("registerPanel");
+
+        if (tab === "login") {
+            loginTab.classList.add("active");
+            registerTab.classList.remove("active");
+            loginPanel.classList.add("active");
+            registerPanel.classList.remove("active");
+        } else {
+            registerTab.classList.add("active");
+            loginTab.classList.remove("active");
+            registerPanel.classList.add("active");
+            loginPanel.classList.remove("active");
+        }
+    }
+
+    function showMessage(id, type, message) {
+        const el = document.getElementById(id);
+        if (!el) return;
+
+        const safeMessage = String(message || "");
+        el.innerHTML = `
+            <div class="badge badge-${type === "success" ? "success" : "danger"}"
+                 style="padding:0.9rem 1rem; width:100%; justify-content:center;">
+                ${safeMessage}
+            </div>
+        `;
+    }
+
+    async function readJsonResponse(response) {
+        const contentType = response.headers.get("content-type") || "";
+        if (contentType.includes("application/json")) {
+            return await response.json();
+        }
+        const text = await response.text();
+        return { message: text };
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("loginTab").addEventListener("click", () => switchTab("login"));
+        document.getElementById("registerTab").addEventListener("click", () => switchTab("register"));
+
+        if (typeof isLoggedIn === "function" && isLoggedIn()) {
+            if (typeof isAdmin === "function" && isAdmin()) {
+                window.location.href = "admin.html";
+            } else {
+                window.location.href = "movies.html";
+            }
+            return;
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value.trim();
+
+            try {
+                const response = await fetch("/api/auth/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await readJsonResponse(response);
+
+                if (!response.ok) {
+                    showMessage("loginMessage", "error", data.message || "Login failed");
+                    return;
+                }
+
+                const token = data.token || "";
+                const role = String(data.role || "").replace("ROLE_", "").trim().toUpperCase();
+                const name = data.name || data.userName || email;
+
+                if (typeof saveSession === "function") {
+                    saveSession({ token, role, userName: name });
+                } else {
+                    localStorage.setItem("token", token);
+                    localStorage.setItem("role", role);
+                    localStorage.setItem("userName", name);
+                }
+
+                showMessage(
+                    "loginMessage",
+                    "success",
+                    role === "ADMIN" ? "Welcome Admin" : "Login successful"
+                );
+
+                setTimeout(() => {
+                    if (role === "ADMIN") {
+                        window.location.href = "admin.html";
+                    } else {
+                        window.location.href = "movies.html";
+                    }
+                }, 1000);
+            } catch (error) {
+                showMessage("loginMessage", "error", "Server not reachable");
+            }
+        });
+
+        document.getElementById("registerForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById("registerName").value.trim();
+            const email = document.getElementById("registerEmail").value.trim();
+            const password = document.getElementById("registerPassword").value.trim();
+
+            try {
+                const response = await fetch("/api/users/register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await readJsonResponse(response);
+
+                if (!response.ok) {
+                    showMessage("registerMessage", "error", data.message || "Registration failed");
+                    return;
+                }
+
+                showMessage("registerMessage", "success", "Account created successfully");
+                document.getElementById("registerForm").reset();
+
+                setTimeout(() => {
+                    switchTab("login");
+                }, 1500);
+            } catch (error) {
+                showMessage("registerMessage", "error", "Server not reachable");
+            }
+        });
+    });
+</script>
+</body>
+</html>

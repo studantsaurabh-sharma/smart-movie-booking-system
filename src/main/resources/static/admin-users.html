@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Admin Users | CineMagic
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css" />
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <script defer
+            src="script.js"></script>
+
+</head>
+
+<body data-require-admin="true">
+
+<!-- ORBS -->
+
+<div class="orb-bg">
+
+    <div class="orb orb-1"></div>
+
+    <div class="orb orb-2"></div>
+
+    <div class="orb orb-3"></div>
+
+</div>
+
+<!-- PAGE -->
+
+<div class="container">
+
+    <div class="page-shell">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+
+                <div class="sidebar-title">
+                    🎬 CineMagic
+                </div>
+
+                <div class="sidebar-subtitle">
+                    Users Management
+                </div>
+
+            </div>
+
+            <div class="sidebar-nav">
+
+                <a href="admin.html"
+                   class="sidebar-link">
+
+                        <span>
+                            📊 Dashboard
+                        </span>
+
+                </a>
+
+                <a href="admin-users.html"
+                   class="sidebar-link active">
+
+                        <span>
+                            👥 Users
+                        </span>
+
+                </a>
+
+                <a href="admin-bookings.html"
+                   class="sidebar-link">
+
+                        <span>
+                            🎟 Bookings
+                        </span>
+
+                </a>
+
+                <a href="admin-movies.html"
+                   class="sidebar-link">
+
+                        <span>
+                            🎬 Movies
+                        </span>
+
+                </a>
+
+                <a href="admin-shows.html"
+                   class="sidebar-link">
+
+                        <span>
+                            📅 Shows
+                        </span>
+
+                </a>
+
+                <a href="movies.html"
+                   class="sidebar-link">
+
+                        <span>
+                            🌐 Public Site
+                        </span>
+
+                </a>
+
+            </div>
+
+            <div class="sidebar-footer">
+
+                Logged in as:
+                <strong data-user-name>
+                    Admin
+                </strong>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN -->
+
+        <main class="content-shell">
+
+            <!-- HERO -->
+
+            <section class="dashboard-hero">
+
+                <div class="hero-panel">
+
+                    <div class="hero-kicker">
+                        USERS MANAGEMENT
+                    </div>
+
+                    <div class="hero-title">
+                        Manage Platform Users
+                    </div>
+
+                    <div class="hero-desc">
+
+                        View all registered users, control roles,
+                        manage admins, and delete unwanted accounts.
+
+                    </div>
+
+                    <div class="hero-actions">
+
+                        <button class="btn btn-primary"
+                                onclick="refreshUsers()">
+
+                            Refresh Users
+
+                        </button>
+
+                        <button class="btn btn-outline"
+                                onclick="window.location.href='admin.html'">
+
+                            Dashboard
+
+                        </button>
+
+                        <button class="btn cancel-btn"
+                                onclick="logout()">
+
+                            Logout
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-panel">
+
+                    <div class="panel-title mb-2">
+
+                        Admin Information
+
+                    </div>
+
+                    <div class="metrics-list">
+
+                        <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Admin
+                                </span>
+
+                            <span class="metric-value"
+                                  data-user-name>
+
+                                    Admin
+
+                                </span>
+
+                        </div>
+
+                        <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Role
+                                </span>
+
+                            <span class="badge badge-warning">
+
+                                    ADMIN
+
+                                </span>
+
+                        </div>
+
+                        <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Access
+                                </span>
+
+                            <span class="badge badge-success">
+
+                                    Full Access
+
+                                </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- STATS -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Total Users
+                    </div>
+
+                    <div class="stat-value"
+                         id="totalUsers">
+
+                        0
+
+                    </div>
+
+                    <div class="stat-meta">
+                        Registered users
+                    </div>
+
+                    <div class="stat-accent">
+                        👥 Users
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Admin Users
+                    </div>
+
+                    <div class="stat-value"
+                         id="adminUsers">
+
+                        0
+
+                    </div>
+
+                    <div class="stat-meta">
+                        System administrators
+                    </div>
+
+                    <div class="stat-accent">
+                        🛡 Admins
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Normal Users
+                    </div>
+
+                    <div class="stat-value"
+                         id="normalUsers">
+
+                        0
+
+                    </div>
+
+                    <div class="stat-meta">
+                        Platform customers
+                    </div>
+
+                    <div class="stat-accent">
+                        🎟 Customers
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Status
+                    </div>
+
+                    <div class="stat-value">
+                        Live
+                    </div>
+
+                    <div class="stat-meta">
+                        Backend connected
+                    </div>
+
+                    <div class="stat-accent">
+                        ⚡ Running
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- USERS TABLE -->
+
+            <section class="panel mt-3">
+
+                <div class="panel-head">
+
+                    <div>
+
+                        <div class="panel-title">
+                            All Users
+                        </div>
+
+                        <div class="panel-subtitle">
+                            Search, manage roles, and delete users
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="panel-body">
+
+                    <!-- SEARCH -->
+
+                    <div class="search-bar">
+
+                        <input type="text"
+                               id="searchInput"
+                               placeholder="Search users..."
+                               oninput="filterUsers()">
+
+                        <button class="btn btn-outline"
+                                onclick="refreshUsers()">
+
+                            Refresh
+
+                        </button>
+
+                    </div>
+
+                    <!-- TABLE -->
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                            <tr>
+
+                                <th>
+                                    ID
+                                </th>
+
+                                <th>
+                                    Name
+                                </th>
+
+                                <th>
+                                    Email
+                                </th>
+
+                                <th>
+                                    Role
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                            </thead>
+
+                            <tbody id="usersTableBody">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script>
+
+    let allUsers = [];
+
+    async function refreshUsers() {
+
+        try {
+
+            const users = await fetchAllUsers();
+
+            allUsers = users || [];
+
+            renderUsers(allUsers);
+
+            updateStats(allUsers);
+
+        } catch (error) {
+
+            showError(
+                error.message || "Failed to load users"
+            );
+
+        }
+
+    }
+
+    function updateStats(users) {
+
+        renderCount(
+            "#totalUsers",
+            users.length
+        );
+
+        const adminCount =
+            users.filter(user => {
+
+                return String(user.role)
+                    .toUpperCase()
+                    .includes("ADMIN");
+
+            }).length;
+
+        renderCount(
+            "#adminUsers",
+            adminCount
+        );
+
+        renderCount(
+            "#normalUsers",
+            users.length - adminCount
+        );
+
+    }
+
+    function renderUsers(users) {
+
+        const tableBody =
+            document.getElementById(
+                "usersTableBody"
+            );
+
+        if (!users.length) {
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="5"
+                        style="text-align:center; padding:2rem;">
+
+                        No users found
+
+                    </td>
+                </tr>
+            `;
+
+            return;
+
+        }
+
+        tableBody.innerHTML =
+            users.map(user => {
+
+                const role =
+                    String(user.role || "")
+                    .toUpperCase();
+
+                const isAdmin =
+                    role.includes("ADMIN");
+
+                return `
+
+                <tr>
+
+                    <td>
+                        ${user.id || "-"}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(user.name || "N/A")}
+                    </td>
+
+                    <td>
+                        ${escapeHtml(user.email || "N/A")}
+                    </td>
+
+                    <td>
+
+                        ${isAdmin
+                            ? `<span class="table-chip chip-warning">ADMIN</span>`
+                            : `<span class="table-chip chip-info">USER</span>`
+                        }
+
+                    </td>
+
+                    <td>
+
+                        <div class="table-actions">
+
+                            ${!isAdmin
+                                ? `
+                                    <button class="btn success-btn"
+                                            onclick="makeUserAdmin(${user.id})">
+
+                                        Make Admin
+
+                                    </button>
+                                `
+                                : `
+                                    <button class="btn warning-btn"
+                                            onclick="removeUserAdmin(${user.id})">
+
+                                        Remove Admin
+
+                                    </button>
+                                `
+                            }
+
+                            <button class="btn cancel-btn"
+                                    onclick="deleteUserAccount(${user.id})">
+
+                                Delete
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            }).join("");
+
+    }
+
+    function filterUsers() {
+
+        const query =
+            document.getElementById(
+                "searchInput"
+            ).value.toLowerCase();
+
+        if (!query) {
+
+            renderUsers(allUsers);
+
+            return;
+
+        }
+
+        const filtered =
+            allUsers.filter(user => {
+
+                return (
+
+                    (user.name || "")
+                    .toLowerCase()
+                    .includes(query)
+
+                    ||
+
+                    (user.email || "")
+                    .toLowerCase()
+                    .includes(query)
+
+                    ||
+
+                    (user.role || "")
+                    .toLowerCase()
+                    .includes(query)
+
+                );
+
+            });
+
+        renderUsers(filtered);
+
+    }
+
+    async function makeUserAdmin(id) {
+
+        const ok = confirm(
+            "Make this user admin?"
+        );
+
+        if (!ok) return;
+
+        try {
+
+            await makeAdmin(id);
+
+            showSuccess(
+                "User promoted to admin"
+            );
+
+            refreshUsers();
+
+        } catch (error) {
+
+            showError(
+                error.message
+            );
+
+        }
+
+    }
+
+    async function removeUserAdmin(id) {
+
+        const ok = confirm(
+            "Remove admin access?"
+        );
+
+        if (!ok) return;
+
+        try {
+
+            await removeAdmin(id);
+
+            showSuccess(
+                "Admin role removed"
+            );
+
+            refreshUsers();
+
+        } catch (error) {
+
+            showError(
+                error.message
+            );
+
+        }
+
+    }
+
+    async function deleteUserAccount(id) {
+
+        const ok = confirm(
+            "Delete this user?"
+        );
+
+        if (!ok) return;
+
+        try {
+
+            await deleteUser(id);
+
+            showSuccess(
+                "User deleted"
+            );
+
+            refreshUsers();
+
+        } catch (error) {
+
+            showError(
+                error.message
+            );
+
+        }
+
+    }
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        () => {
+
+            refreshUsers();
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

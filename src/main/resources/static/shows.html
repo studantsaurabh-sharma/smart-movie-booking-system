@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Shows | CineMagic
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css" />
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <script defer
+            src="script.js"></script>
+
+</head>
+
+<body data-require-login="true">
+
+<!-- ORBS -->
+
+<div class="orb-bg">
+
+    <div class="orb orb-1"></div>
+
+    <div class="orb orb-2"></div>
+
+    <div class="orb orb-3"></div>
+
+</div>
+
+<!-- PAGE -->
+
+<div class="container">
+
+    <!-- NAVBAR -->
+
+    <nav class="top-navbar glass-card">
+
+        <div class="brand-area">
+
+            <div class="brand-logo">
+                🎬
+            </div>
+
+            <div>
+
+                <div class="brand-title">
+                    CineMagic
+                </div>
+
+                <div class="brand-subtitle">
+                    Show Selection
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="nav-actions">
+
+            <div class="badge badge-info">
+
+                👋
+                <span data-user-name>
+                        User
+                    </span>
+
+            </div>
+
+            <button class="btn btn-outline"
+                    onclick="goBack()">
+
+                ← Movies
+
+            </button>
+
+            <button class="btn ticket-btn"
+                    onclick="window.location.href='my-bookings.html'">
+
+                My Bookings
+
+            </button>
+
+            <button class="btn cancel-btn"
+                    onclick="logout()">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="dashboard-hero mt-3">
+
+        <div class="hero-panel">
+
+            <div class="hero-kicker">
+                SHOW SELECTION
+            </div>
+
+            <div class="hero-title">
+
+                Choose Your Perfect Show
+
+            </div>
+
+            <div class="hero-desc">
+
+                Browse available movie shows,
+                compare timings, and continue
+                to seat selection instantly.
+
+            </div>
+
+            <div class="hero-actions">
+
+                <button class="btn btn-primary"
+                        onclick="scrollToShows()">
+
+                    Browse Shows
+
+                </button>
+
+                <button class="btn btn-outline"
+                        onclick="refreshShows()">
+
+                    Refresh
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-panel">
+
+            <div class="panel-title mb-2">
+
+                Show Information
+
+            </div>
+
+            <div class="metrics-list">
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Selected Movie
+                        </span>
+
+                    <span class="metric-value"
+                          id="selectedMovieText">
+
+                            Loading...
+
+                        </span>
+
+                </div>
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Available Shows
+                        </span>
+
+                    <span class="metric-value"
+                          id="showCount">
+
+                            0
+
+                        </span>
+
+                </div>
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Booking Status
+                        </span>
+
+                    <span class="badge badge-success">
+
+                            Active
+
+                        </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SEARCH -->
+
+    <section class="panel mt-3">
+
+        <div class="panel-body">
+
+            <div class="search-bar">
+
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Search by time, screen or movie"
+                       oninput="filterShows()">
+
+                <button class="btn btn-outline"
+                        onclick="refreshShows()">
+
+                    Refresh
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SHOWS -->
+
+    <section class="panel mt-3"
+             id="showsSection">
+
+        <div class="panel-head">
+
+            <div>
+
+                <div class="panel-title">
+                    Available Shows
+                </div>
+
+                <div class="panel-subtitle">
+                    Select a show and continue to seat booking
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="panel-body">
+
+            <!-- LOADING -->
+
+            <div id="loadingBox"
+                 class="loading">
+
+                Loading shows...
+
+            </div>
+
+            <!-- ERROR -->
+
+            <div id="errorBox"
+                 class="no-data hidden">
+
+            </div>
+
+            <!-- SHOWS GRID -->
+
+            <div class="movies-grid"
+                 id="showsContainer">
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script>
+
+    let allShows = [];
+
+    const movieId =
+        getSelectedMovie();
+
+    function scrollToShows() {
+
+        document.getElementById(
+            "showsSection"
+        ).scrollIntoView({
+
+            behavior: "smooth"
+
+        });
+
+    }
+
+    async function loadMovieInfo() {
+
+        if (!movieId) return;
+
+        try {
+
+            const movie =
+                await fetchMovieById(
+                    movieId
+                );
+
+            setText(
+                "#selectedMovieText",
+                movie.title || "Movie"
+            );
+
+        } catch (error) {
+
+            setText(
+                "#selectedMovieText",
+                "Unknown Movie"
+            );
+
+        }
+
+    }
+
+    async function loadShows() {
+
+        const loadingBox =
+            document.getElementById(
+                "loadingBox"
+            );
+
+        const errorBox =
+            document.getElementById(
+                "errorBox"
+            );
+
+        loadingBox.classList.remove(
+            "hidden"
+        );
+
+        errorBox.classList.add(
+            "hidden"
+        );
+
+        if (!movieId) {
+
+            loadingBox.classList.add(
+                "hidden"
+            );
+
+            errorBox.classList.remove(
+                "hidden"
+            );
+
+            errorBox.innerHTML = `
+                <div class="empty-icon">
+                    🎬
+                </div>
+
+                Movie not selected
+            `;
+
+            return;
+
+        }
+
+        try {
+
+            const shows =
+                await fetchShowsByMovie(
+                    movieId
+                );
+
+            allShows =
+                shows || [];
+
+            renderCount(
+                "#showCount",
+                allShows.length
+            );
+
+            renderShows(allShows);
+
+            loadingBox.classList.add(
+                "hidden"
+            );
+
+        } catch (error) {
+
+            loadingBox.classList.add(
+                "hidden"
+            );
+
+            errorBox.classList.remove(
+                "hidden"
+            );
+
+            errorBox.innerHTML = `
+                <div class="empty-icon">
+                    ❌
+                </div>
+
+                Failed to load shows
+            `;
+
+        }
+
+    }
+
+    function renderShows(shows) {
+
+        const container =
+            document.getElementById(
+                "showsContainer"
+            );
+
+        if (!shows.length) {
+
+            container.innerHTML = `
+                <div class="no-data">
+
+                    <div class="empty-icon">
+                        🎟
+                    </div>
+
+                    No shows available
+
+                </div>
+            `;
+
+            return;
+
+        }
+
+        container.innerHTML =
+            shows.map(show => {
+
+                const startTime =
+                    new Date(
+                        show.startTime ||
+                        show.showTime
+                    );
+
+                const endTime =
+                    new Date(
+                        show.endTime ||
+                        show.showEndTime ||
+                        startTime
+                    );
+
+                const movieName =
+                    show.movie?.title ||
+                    show.movieTitle ||
+                    "Movie";
+
+                const screenName =
+                    show.screen?.name ||
+                    `Screen ${show.screenId || ""}`;
+
+                const price =
+                    show.price ||
+                    show.ticketPrice ||
+                    0;
+
+                return `
+
+                <div class="movie-card">
+
+                    <div class="movie-poster">
+
+                        🎥
+
+                    </div>
+
+                    <div class="movie-content">
+
+                        <div class="movie-title">
+
+                            ${escapeHtml(movieName)}
+
+                        </div>
+
+                        <div class="movie-tags">
+
+                            <span class="movie-tag">
+
+                                🖥 ${escapeHtml(screenName)}
+
+                            </span>
+
+                            <span class="movie-tag">
+
+                                🕒 ${formatTime(startTime)}
+
+                            </span>
+
+                        </div>
+
+                        <div class="metrics-list mt-2">
+
+                            <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Start Time
+                                </span>
+
+                                <span class="metric-value">
+
+                                    ${formatDate(startTime)}
+
+                                </span>
+
+                            </div>
+
+                            <div class="metric-row">
+
+                                <span class="metric-label">
+                                    End Time
+                                </span>
+
+                                <span class="metric-value">
+
+                                    ${formatDate(endTime)}
+
+                                </span>
+
+                            </div>
+
+                            <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Ticket Price
+                                </span>
+
+                                <span class="metric-value">
+
+                                    ${formatCurrency(price)}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="movie-actions mt-2">
+
+                            <button class="btn btn-primary"
+                                    onclick="selectShow(${show.id}, ${show.screenId || show.screen?.id || 0})">
+
+                                Select Seats
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+            }).join("");
+
+    }
+
+    function filterShows() {
+
+        const keyword =
+            document.getElementById(
+                "searchInput"
+            ).value
+            .trim()
+            .toLowerCase();
+
+        if (!keyword) {
+
+            renderShows(allShows);
+
+            return;
+
+        }
+
+        const filtered =
+            allShows.filter(show => {
+
+                const movie =
+                    String(
+                        show.movie?.title ||
+                        show.movieTitle ||
+                        ""
+                    ).toLowerCase();
+
+                const screen =
+                    String(
+                        show.screen?.name ||
+                        show.screenId ||
+                        ""
+                    ).toLowerCase();
+
+                const time =
+                    String(
+                        show.startTime ||
+                        show.showTime ||
+                        ""
+                    ).toLowerCase();
+
+                return (
+
+                    movie.includes(keyword)
+
+                    ||
+
+                    screen.includes(keyword)
+
+                    ||
+
+                    time.includes(keyword)
+
+                );
+
+            });
+
+        renderShows(filtered);
+
+    }
+
+    function selectShow(showId, screenId) {
+
+        saveSelectedShow(showId);
+
+        saveSelectedScreen(screenId);
+
+        window.location.href =
+            "seat-selection.html";
+
+    }
+
+    function goBack() {
+
+        window.location.href =
+            "movies.html";
+
+    }
+
+    async function refreshShows() {
+
+        await loadShows();
+
+    }
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        async () => {
+
+            await loadMovieInfo();
+
+            await loadShows();
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Seat Selection | CineMagic
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css" />
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <script defer
+            src="script.js"></script>
+
+</head>
+
+<body data-require-login="true">
+
+<!-- ORBS -->
+
+<div class="orb-bg">
+
+    <div class="orb orb-1"></div>
+
+    <div class="orb orb-2"></div>
+
+    <div class="orb orb-3"></div>
+
+</div>
+
+<!-- PAGE -->
+
+<div class="container">
+
+    <!-- NAVBAR -->
+
+    <nav class="top-navbar glass-card">
+
+        <div class="brand-area">
+
+            <div class="brand-logo">
+                🎬
+            </div>
+
+            <div>
+
+                <div class="brand-title">
+                    CineMagic
+                </div>
+
+                <div class="brand-subtitle">
+                    Seat Selection
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="nav-actions">
+
+            <div class="badge badge-info">
+
+                👋
+                <span data-user-name>
+                        User
+                    </span>
+
+            </div>
+
+            <button class="btn btn-outline"
+                    onclick="goBack()">
+
+                ← Shows
+
+            </button>
+
+            <button class="btn ticket-btn"
+                    onclick="window.location.href='my-bookings.html'">
+
+                My Bookings
+
+            </button>
+
+            <button class="btn cancel-btn"
+                    onclick="logout()">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="dashboard-hero mt-3">
+
+        <div class="hero-panel">
+
+            <div class="hero-kicker">
+                SEAT SELECTION
+            </div>
+
+            <div class="hero-title">
+
+                Choose Your Perfect Seats
+
+            </div>
+
+            <div class="hero-desc">
+
+                Select available seats,
+                review booking summary,
+                and continue to payment securely.
+
+            </div>
+
+            <div class="hero-actions">
+
+                <button class="btn btn-primary"
+                        onclick="scrollToSeats()">
+
+                    Select Seats
+
+                </button>
+
+                <button class="btn btn-outline"
+                        onclick="refreshSeats()">
+
+                    Refresh
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-panel">
+
+            <div class="panel-title mb-2">
+
+                Booking Information
+
+            </div>
+
+            <div class="metrics-list">
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Selected Seats
+                        </span>
+
+                    <span class="metric-value"
+                          id="selectedSeatCount">
+
+                            0
+
+                        </span>
+
+                </div>
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Booking Status
+                        </span>
+
+                    <span class="badge badge-success">
+
+                            Active
+
+                        </span>
+
+                </div>
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Theatre
+                        </span>
+
+                    <span class="badge badge-warning">
+
+                            Live Layout
+
+                        </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MAIN -->
+
+    <section class="analytics-grid mt-3"
+             style="align-items:start;">
+
+        <!-- SEATS -->
+
+        <div class="panel"
+             id="seatSection">
+
+            <div class="panel-head">
+
+                <div>
+
+                    <div class="panel-title">
+                        Theatre Layout
+                    </div>
+
+                    <div class="panel-subtitle">
+                        Click available seats to continue
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="panel-body">
+
+                <!-- LOADING -->
+
+                <div id="loadingBox"
+                     class="loading">
+
+                    Loading seats...
+
+                </div>
+
+                <!-- ERROR -->
+
+                <div id="errorBox"
+                     class="no-data hidden">
+
+                </div>
+
+                <!-- SCREEN -->
+
+                <div class="screen-container">
+
+                    <div class="screen">
+
+                        SCREEN THIS WAY
+
+                    </div>
+
+                </div>
+
+                <!-- SEATS -->
+
+                <div class="seat-grid"
+                     id="seatGrid">
+
+                </div>
+
+                <!-- LEGEND -->
+
+                <div class="legend">
+
+                    <div>
+                        <span style="background:#2ecc71;"></span>
+                        Available
+                    </div>
+
+                    <div>
+                        <span style="background:#3498db;"></span>
+                        Selected
+                    </div>
+
+                    <div>
+                        <span style="background:#f39c12;"></span>
+                        Locked
+                    </div>
+
+                    <div>
+                        <span style="background:#e74c3c;"></span>
+                        Booked
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SUMMARY -->
+
+        <div class="panel">
+
+            <div class="panel-head">
+
+                <div>
+
+                    <div class="panel-title">
+                        Booking Summary
+                    </div>
+
+                    <div class="panel-subtitle">
+                        Review before payment
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="panel-body">
+
+                <div class="metrics-list">
+
+                    <div class="metric-row">
+
+                            <span class="metric-label">
+                                Selected Seats
+                            </span>
+
+                        <span class="metric-value"
+                              id="summarySeatCount">
+
+                                0
+
+                            </span>
+
+                    </div>
+
+                    <div class="metric-row">
+
+                            <span class="metric-label">
+                                Total Amount
+                            </span>
+
+                        <span class="metric-value"
+                              id="totalPrice">
+
+                                ₹0
+
+                            </span>
+
+                    </div>
+
+                </div>
+
+                <!-- SELECTED SEATS -->
+
+                <div class="mt-3">
+
+                    <div class="panel-title"
+                         style="font-size:1rem; margin-bottom:1rem;">
+
+                        Selected Seats
+
+                    </div>
+
+                    <div id="selectedSeatsContainer">
+
+                        <div class="text-muted">
+
+                            No seats selected
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ACTION -->
+
+                <div class="mt-3">
+
+                    <button class="btn btn-primary"
+                            style="width:100%;"
+                            onclick="continueBooking()">
+
+                        Continue Booking
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script>
+
+    let selectedSeats = [];
+
+    let allSeats = [];
+
+    const screenId =
+        getSelectedScreen();
+
+    const showId =
+        getSelectedShow();
+
+    const seatPrice = 250;
+
+    function scrollToSeats() {
+
+        document.getElementById(
+            "seatSection"
+        ).scrollIntoView({
+
+            behavior: "smooth"
+
+        });
+
+    }
+
+    async function loadSeats() {
+
+        const loadingBox =
+            document.getElementById(
+                "loadingBox"
+            );
+
+        const errorBox =
+            document.getElementById(
+                "errorBox"
+            );
+
+        loadingBox.classList.remove(
+            "hidden"
+        );
+
+        errorBox.classList.add(
+            "hidden"
+        );
+
+        if (!screenId) {
+
+            loadingBox.classList.add(
+                "hidden"
+            );
+
+            errorBox.classList.remove(
+                "hidden"
+            );
+
+            errorBox.innerHTML = `
+                <div class="empty-icon">
+                    ❌
+                </div>
+
+                Screen not selected
+            `;
+
+            return;
+
+        }
+
+        try {
+
+            const seats =
+                await fetchSeatsByScreen(
+                    screenId
+                );
+
+            allSeats =
+                seats || [];
+
+            renderSeats(allSeats);
+
+            loadingBox.classList.add(
+                "hidden"
+            );
+
+        } catch (error) {
+
+            loadingBox.classList.add(
+                "hidden"
+            );
+
+            errorBox.classList.remove(
+                "hidden"
+            );
+
+            errorBox.innerHTML = `
+                <div class="empty-icon">
+                    ❌
+                </div>
+
+                Failed to load seats
+            `;
+
+        }
+
+    }
+
+    function renderSeats(seats) {
+
+        const seatGrid =
+            document.getElementById(
+                "seatGrid"
+            );
+
+        if (!seats.length) {
+
+            seatGrid.innerHTML = `
+                <div class="no-data">
+
+                    No seats available
+
+                </div>
+            `;
+
+            return;
+
+        }
+
+        seatGrid.innerHTML =
+            seats.map(seat => {
+
+                const status =
+                    String(
+                        seat.status || ""
+                    ).toUpperCase();
+
+                let seatClass =
+                    "booked";
+
+                if (status === "AVAILABLE") {
+
+                    seatClass =
+                        "available";
+
+                }
+                else if (status === "LOCKED") {
+
+                    seatClass =
+                        "locked";
+
+                }
+
+                return `
+
+                <button
+                    class="seat ${seatClass}"
+                    ${status !== "AVAILABLE" ? "disabled" : ""}
+                    onclick="toggleSeat(${seat.id})"
+                    id="seat-${seat.id}"
+                >
+
+                    ${escapeHtml(seat.seatNumber || "")}
+
+                </button>
+
+            `;
+
+            }).join("");
+
+    }
+
+    function toggleSeat(seatId) {
+
+        const seat =
+            allSeats.find(
+                s => s.id === seatId
+            );
+
+        if (!seat) return;
+
+        const exists =
+            selectedSeats.find(
+                s => s.id === seatId
+            );
+
+        const button =
+            document.getElementById(
+                `seat-${seatId}`
+            );
+
+        if (exists) {
+
+            selectedSeats =
+                selectedSeats.filter(
+                    s => s.id !== seatId
+                );
+
+            button.classList.remove(
+                "selected"
+            );
+
+            button.classList.add(
+                "available"
+            );
+
+        } else {
+
+            selectedSeats.push(seat);
+
+            button.classList.remove(
+                "available"
+            );
+
+            button.classList.add(
+                "selected"
+            );
+
+        }
+
+        updateSummary();
+
+    }
+
+    function updateSummary() {
+
+        renderCount(
+            "#selectedSeatCount",
+            selectedSeats.length
+        );
+
+        renderCount(
+            "#summarySeatCount",
+            selectedSeats.length
+        );
+
+        setText(
+            "#totalPrice",
+            formatCurrency(
+                selectedSeats.length * seatPrice
+            )
+        );
+
+        const container =
+            document.getElementById(
+                "selectedSeatsContainer"
+            );
+
+        if (!selectedSeats.length) {
+
+            container.innerHTML = `
+                <div class="text-muted">
+                    No seats selected
+                </div>
+            `;
+
+            return;
+
+        }
+
+        container.innerHTML =
+            selectedSeats.map(seat => `
+
+            <span class="seat-badge">
+
+                ${escapeHtml(seat.seatNumber)}
+
+            </span>
+
+        `).join("");
+
+    }
+
+    function continueBooking() {
+
+        if (!selectedSeats.length) {
+
+            showError(
+                "Please select at least one seat"
+            );
+
+            return;
+
+        }
+
+        saveSelectedSeats(
+            selectedSeats
+        );
+
+        window.location.href =
+            "booking-summary.html";
+
+    }
+
+    function goBack() {
+
+        window.location.href =
+            "shows.html";
+
+    }
+
+    async function refreshSeats() {
+
+        selectedSeats = [];
+
+        updateSummary();
+
+        await loadSeats();
+
+    }
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        async () => {
+
+            updateSummary();
+
+            await loadSeats();
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

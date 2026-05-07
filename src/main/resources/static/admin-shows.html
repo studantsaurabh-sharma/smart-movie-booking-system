@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0" />
+
+  <title>
+    Admin Shows | CineMagic
+  </title>
+
+  <link rel="stylesheet"
+        href="style.css" />
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+  <script defer
+          src="script.js"></script>
+
+</head>
+
+<body data-require-admin="true">
+
+<!-- ORBS -->
+
+<div class="orb-bg">
+
+  <div class="orb orb-1"></div>
+
+  <div class="orb orb-2"></div>
+
+  <div class="orb orb-3"></div>
+
+</div>
+
+<!-- PAGE -->
+
+<div class="container">
+
+  <div class="page-shell">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <div class="sidebar-header">
+
+        <div class="sidebar-title">
+          🎬 CineMagic
+        </div>
+
+        <div class="sidebar-subtitle">
+          Shows Management
+        </div>
+
+      </div>
+
+      <div class="sidebar-nav">
+
+        <a href="admin.html"
+           class="sidebar-link">
+
+                        <span>
+                            📊 Dashboard
+                        </span>
+
+        </a>
+
+        <a href="admin-users.html"
+           class="sidebar-link">
+
+                        <span>
+                            👥 Users
+                        </span>
+
+        </a>
+
+        <a href="admin-bookings.html"
+           class="sidebar-link">
+
+                        <span>
+                            🎟 Bookings
+                        </span>
+
+        </a>
+
+        <a href="admin-movies.html"
+           class="sidebar-link">
+
+                        <span>
+                            🎬 Movies
+                        </span>
+
+        </a>
+
+        <a href="admin-shows.html"
+           class="sidebar-link active">
+
+                        <span>
+                            📅 Shows
+                        </span>
+
+        </a>
+
+        <a href="movies.html"
+           class="sidebar-link">
+
+                        <span>
+                            🌐 Public Site
+                        </span>
+
+        </a>
+
+      </div>
+
+      <div class="sidebar-footer">
+
+        Logged in as:
+        <strong data-user-name>
+          Admin
+        </strong>
+
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="content-shell">
+
+      <!-- HERO -->
+
+      <section class="dashboard-hero">
+
+        <div class="hero-panel">
+
+          <div class="hero-kicker">
+            SHOW MANAGEMENT
+          </div>
+
+          <div class="hero-title">
+            Manage Movie Shows
+          </div>
+
+          <div class="hero-desc">
+
+            Create, update, and manage movie shows,
+            timings, pricing, and theatre schedules.
+
+          </div>
+
+          <div class="hero-actions">
+
+            <button class="btn btn-primary"
+                    onclick="scrollToForm()">
+
+              Add Show
+
+            </button>
+
+            <button class="btn btn-outline"
+                    onclick="refreshShows()">
+
+              Refresh
+
+            </button>
+
+            <button class="btn cancel-btn"
+                    onclick="logout()">
+
+              Logout
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="hero-panel">
+
+          <div class="panel-title mb-2">
+
+            System Status
+
+          </div>
+
+          <div class="metrics-list">
+
+            <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Admin
+                                </span>
+
+              <span class="metric-value"
+                    data-user-name>
+
+                                    Admin
+
+                                </span>
+
+            </div>
+
+            <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Access
+                                </span>
+
+              <span class="badge badge-success">
+
+                                    Full Access
+
+                                </span>
+
+            </div>
+
+            <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Backend
+                                </span>
+
+              <span class="badge badge-warning">
+
+                                    Connected
+
+                                </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- STATS -->
+
+      <section class="stats-grid">
+
+        <div class="stat-card">
+
+          <div class="stat-label">
+            Total Shows
+          </div>
+
+          <div class="stat-value"
+               id="totalShows">
+
+            0
+
+          </div>
+
+          <div class="stat-meta">
+            Active movie shows
+          </div>
+
+          <div class="stat-accent">
+            🎬 Shows
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-label">
+            Movies
+          </div>
+
+          <div class="stat-value"
+               id="movieCount">
+
+            0
+
+          </div>
+
+          <div class="stat-meta">
+            Movies with shows
+          </div>
+
+          <div class="stat-accent">
+            🎥 Movies
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-label">
+            Screens
+          </div>
+
+          <div class="stat-value"
+               id="screenCount">
+
+            0
+
+          </div>
+
+          <div class="stat-meta">
+            Total screens
+          </div>
+
+          <div class="stat-accent">
+            🖥 Screens
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-label">
+            Status
+          </div>
+
+          <div class="stat-value">
+            Live
+          </div>
+
+          <div class="stat-meta">
+            Backend connected
+          </div>
+
+          <div class="stat-accent">
+            ⚡ Running
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- MAIN GRID -->
+
+      <section class="analytics-grid">
+
+        <!-- FORM -->
+
+        <div class="panel">
+
+          <div class="panel-head">
+
+            <div>
+
+              <div class="panel-title"
+                   id="formTitle">
+
+                Add New Show
+
+              </div>
+
+              <div class="panel-subtitle">
+
+                Create or update movie shows
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="panel-body">
+
+            <form id="showForm">
+
+              <div class="form-grid">
+
+                <div class="form-col-1">
+
+                  <label>
+                    Movie ID
+                  </label>
+
+                  <input type="number"
+                         id="movieId"
+                         placeholder="Movie ID"
+                         required>
+
+                </div>
+
+                <div class="form-col-1">
+
+                  <label>
+                    Screen ID
+                  </label>
+
+                  <input type="number"
+                         id="screenId"
+                         placeholder="Screen ID"
+                         required>
+
+                </div>
+
+                <div class="form-col-1">
+
+                  <label>
+                    Show Time
+                  </label>
+
+                  <input type="datetime-local"
+                         id="showTime"
+                         required>
+
+                </div>
+
+                <div class="form-col-1">
+
+                  <label>
+                    Ticket Price
+                  </label>
+
+                  <input type="number"
+                         id="ticketPrice"
+                         placeholder="250"
+                         required>
+
+                </div>
+
+              </div>
+
+              <div class="form-actions">
+
+                <button type="submit"
+                        class="btn btn-primary"
+                        id="submitBtn">
+
+                  Add Show
+
+                </button>
+
+                <button type="button"
+                        class="btn btn-outline hidden"
+                        id="cancelEditBtn"
+                        onclick="cancelEdit()">
+
+                  Cancel Edit
+
+                </button>
+
+              </div>
+
+            </form>
+
+          </div>
+
+        </div>
+
+        <!-- SHOWS -->
+
+        <div class="panel">
+
+          <div class="panel-head">
+
+            <div>
+
+              <div class="panel-title">
+
+                Shows List
+
+              </div>
+
+              <div class="panel-subtitle">
+
+                Search, update and delete shows
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="panel-body">
+
+            <!-- SEARCH -->
+
+            <div class="search-bar">
+
+              <input type="text"
+                     id="searchInput"
+                     placeholder="Search shows..."
+                     oninput="filterShows()">
+
+              <button class="btn btn-outline"
+                      onclick="refreshShows()">
+
+                Refresh
+
+              </button>
+
+            </div>
+
+            <!-- TABLE -->
+
+            <div class="table-wrap">
+
+              <table>
+
+                <thead>
+
+                <tr>
+
+                  <th>
+                    ID
+                  </th>
+
+                  <th>
+                    Movie
+                  </th>
+
+                  <th>
+                    Screen
+                  </th>
+
+                  <th>
+                    Show Time
+                  </th>
+
+                  <th>
+                    Price
+                  </th>
+
+                  <th>
+                    Actions
+                  </th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="showsTableBody">
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script>
+
+  let allShows = [];
+
+  let editingShowId = null;
+
+  function scrollToForm() {
+
+      window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+      });
+
+  }
+
+  async function refreshShows() {
+
+      try {
+
+          const shows =
+              await fetchAllShows();
+
+          allShows =
+              shows || [];
+
+          renderShows(allShows);
+
+          updateStats(allShows);
+
+      } catch (error) {
+
+          showError(
+              error.message || "Failed to load shows"
+          );
+
+      }
+
+  }
+
+  function updateStats(shows) {
+
+      renderCount(
+          "#totalShows",
+          shows.length
+      );
+
+      const movies =
+          new Set();
+
+      const screens =
+          new Set();
+
+      shows.forEach(show => {
+
+          if (show.movie?.id) {
+
+              movies.add(
+                  show.movie.id
+              );
+
+          }
+
+          if (show.screen?.id) {
+
+              screens.add(
+                  show.screen.id
+              );
+
+          }
+
+      });
+
+      renderCount(
+          "#movieCount",
+          movies.size
+      );
+
+      renderCount(
+          "#screenCount",
+          screens.size
+      );
+
+  }
+
+  function renderShows(shows) {
+
+      const tableBody =
+          document.getElementById(
+              "showsTableBody"
+          );
+
+      if (!shows.length) {
+
+          tableBody.innerHTML = `
+              <tr>
+                  <td colspan="6"
+                      style="text-align:center; padding:2rem;">
+
+                      No shows found
+
+                  </td>
+              </tr>
+          `;
+
+          return;
+
+      }
+
+      tableBody.innerHTML =
+          shows.map(show => {
+
+              return `
+
+              <tr>
+
+                  <td>
+                      #${show.id || "-"}
+                  </td>
+
+                  <td>
+                      ${escapeHtml(
+                          show.movie?.title || "N/A"
+                      )}
+                  </td>
+
+                  <td>
+                      ${escapeHtml(
+                          show.screen?.name || "Screen"
+                      )}
+                  </td>
+
+                  <td>
+                      ${formatDate(
+                          show.showTime
+                      )}
+                  </td>
+
+                  <td>
+                      ${formatCurrency(
+                          show.ticketPrice || 0
+                      )}
+                  </td>
+
+                  <td>
+
+                      <div class="table-actions">
+
+                          <button class="btn btn-outline"
+                                  onclick='startEdit(${JSON.stringify(show)})'>
+
+                              Edit
+
+                          </button>
+
+                          <button class="btn cancel-btn"
+                                  onclick="deleteShowByAdmin(${show.id})">
+
+                              Delete
+
+                          </button>
+
+                      </div>
+
+                  </td>
+
+              </tr>
+
+          `;
+
+          }).join("");
+
+  }
+
+  function filterShows() {
+
+      const query =
+          document.getElementById(
+              "searchInput"
+          ).value.toLowerCase();
+
+      if (!query) {
+
+          renderShows(allShows);
+
+          return;
+
+      }
+
+      const filtered =
+          allShows.filter(show => {
+
+              return (
+
+                  String(show.id || "")
+                  .toLowerCase()
+                  .includes(query)
+
+                  ||
+
+                  String(show.movie?.title || "")
+                  .toLowerCase()
+                  .includes(query)
+
+                  ||
+
+                  String(show.screen?.name || "")
+                  .toLowerCase()
+                  .includes(query)
+
+              );
+
+          });
+
+      renderShows(filtered);
+
+  }
+
+  function startEdit(show) {
+
+      editingShowId = show.id;
+
+      setText(
+          "#formTitle",
+          "Edit Show"
+      );
+
+      setText(
+          "#submitBtn",
+          "Update Show"
+      );
+
+      document.getElementById(
+          "cancelEditBtn"
+      ).classList.remove(
+          "hidden"
+      );
+
+      document.getElementById(
+          "movieId"
+      ).value =
+          show.movie?.id || "";
+
+      document.getElementById(
+          "screenId"
+      ).value =
+          show.screen?.id || "";
+
+      document.getElementById(
+          "ticketPrice"
+      ).value =
+          show.ticketPrice || "";
+
+      if (show.showTime) {
+
+          document.getElementById(
+              "showTime"
+          ).value =
+              new Date(show.showTime)
+              .toISOString()
+              .slice(0, 16);
+
+      }
+
+      scrollToForm();
+
+  }
+
+  function cancelEdit() {
+
+      editingShowId = null;
+
+      document.getElementById(
+          "showForm"
+      ).reset();
+
+      setText(
+          "#formTitle",
+          "Add New Show"
+      );
+
+      setText(
+          "#submitBtn",
+          "Add Show"
+      );
+
+      document.getElementById(
+          "cancelEditBtn"
+      ).classList.add(
+          "hidden"
+      );
+
+  }
+
+  async function deleteShowByAdmin(id) {
+
+      const ok = confirm(
+          "Delete this show?"
+      );
+
+      if (!ok) return;
+
+      try {
+
+          await deleteShow(id);
+
+          showSuccess(
+              "Show deleted"
+          );
+
+          refreshShows();
+
+      } catch (error) {
+
+          showError(
+              error.message
+          );
+
+      }
+
+  }
+
+  document.getElementById(
+      "showForm"
+  ).addEventListener(
+      "submit",
+      async (e) => {
+
+          e.preventDefault();
+
+          const showData = {
+
+              movie: {
+                  id: parseInt(
+                      document.getElementById(
+                          "movieId"
+                      ).value
+                  )
+              },
+
+              screen: {
+                  id: parseInt(
+                      document.getElementById(
+                          "screenId"
+                      ).value
+                  )
+              },
+
+              showTime:
+                  document.getElementById(
+                      "showTime"
+                  ).value,
+
+              ticketPrice:
+                  parseFloat(
+                      document.getElementById(
+                          "ticketPrice"
+                      ).value
+                  )
+
+          };
+
+          try {
+
+              if (editingShowId) {
+
+                  await updateShow(
+                      editingShowId,
+                      showData
+                  );
+
+                  showSuccess(
+                      "Show updated"
+                  );
+
+              } else {
+
+                  await createShow(
+                      showData
+                  );
+
+                  showSuccess(
+                      "Show added"
+                  );
+
+              }
+
+              cancelEdit();
+
+              refreshShows();
+
+          } catch (error) {
+
+              showError(
+                  error.message
+              );
+
+          }
+
+      }
+  );
+
+  document.addEventListener(
+      "DOMContentLoaded",
+      () => {
+
+          refreshShows();
+
+      }
+  );
+
+</script>
+
+</body>
+
+</html>

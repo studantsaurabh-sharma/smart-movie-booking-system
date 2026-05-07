@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        My Bookings | CineMagic
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css" />
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <script defer
+            src="script.js"></script>
+
+</head>
+
+<body data-require-login="true">
+
+<!-- ORBS -->
+
+<div class="orb-bg">
+
+    <div class="orb orb-1"></div>
+
+    <div class="orb orb-2"></div>
+
+    <div class="orb orb-3"></div>
+
+</div>
+
+<!-- PAGE -->
+
+<div class="container">
+
+    <!-- NAVBAR -->
+
+    <nav class="top-navbar glass-card">
+
+        <div class="brand-area">
+
+            <div class="brand-logo">
+                🎬
+            </div>
+
+            <div>
+
+                <div class="brand-title">
+                    CineMagic
+                </div>
+
+                <div class="brand-subtitle">
+                    My Bookings
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="nav-actions">
+
+            <div class="badge badge-info">
+
+                👋
+                <span data-user-name>
+                        User
+                    </span>
+
+            </div>
+
+            <div class="badge badge-warning hidden"
+                 data-admin-only>
+
+                ADMIN
+
+            </div>
+
+            <button class="btn btn-outline"
+                    onclick="goMovies()">
+
+                🎥 Movies
+
+            </button>
+
+            <button class="btn btn-outline hidden"
+                    data-admin-only
+                    onclick="window.location.href='admin-bookings.html'">
+
+                Admin Panel
+
+            </button>
+
+            <button class="btn cancel-btn"
+                    onclick="logout()">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="dashboard-hero mt-3">
+
+        <div class="hero-panel">
+
+            <div class="hero-kicker">
+                MY BOOKINGS
+            </div>
+
+            <div class="hero-title">
+
+                Your Movie Tickets & History
+
+            </div>
+
+            <div class="hero-desc">
+
+                View all your bookings,
+                download tickets,
+                and manage cancellations easily.
+
+            </div>
+
+            <div class="hero-actions">
+
+                <button class="btn btn-primary"
+                        onclick="refreshBookings()">
+
+                    Refresh Bookings
+
+                </button>
+
+                <button class="btn btn-outline"
+                        onclick="goMovies()">
+
+                    Browse Movies
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-panel">
+
+            <div class="panel-title mb-2">
+
+                Booking Overview
+
+            </div>
+
+            <div class="metrics-list">
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Total Bookings
+                        </span>
+
+                    <span class="metric-value"
+                          id="totalBookings">
+
+                            0
+
+                        </span>
+
+                </div>
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Confirmed
+                        </span>
+
+                    <span class="metric-value"
+                          id="confirmedBookings">
+
+                            0
+
+                        </span>
+
+                </div>
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Cancelled
+                        </span>
+
+                    <span class="metric-value"
+                          id="cancelledBookings">
+
+                            0
+
+                        </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SEARCH -->
+
+    <section class="panel mt-3">
+
+        <div class="panel-body">
+
+            <div class="search-bar">
+
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Search bookings..."
+                       oninput="filterBookings()">
+
+                <button class="btn btn-outline"
+                        onclick="refreshBookings()">
+
+                    Refresh
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- BOOKINGS -->
+
+    <section class="panel mt-3">
+
+        <div class="panel-head">
+
+            <div>
+
+                <div class="panel-title">
+                    Booking History
+                </div>
+
+                <div class="panel-subtitle">
+                    View all booked movie tickets
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="panel-body">
+
+            <!-- LOADING -->
+
+            <div id="loadingBox"
+                 class="loading-box">
+
+                Loading bookings...
+
+            </div>
+
+            <!-- ERROR -->
+
+            <div id="errorBox"
+                 class="error-box hidden">
+
+            </div>
+
+            <!-- BOOKINGS GRID -->
+
+            <div class="movies-grid"
+                 id="bookingsContainer">
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script>
+
+    let allBookings = [];
+
+    async function loadBookings() {
+
+        const loadingBox =
+            document.getElementById(
+                "loadingBox"
+            );
+
+        const errorBox =
+            document.getElementById(
+                "errorBox"
+            );
+
+        loadingBox.classList.remove(
+            "hidden"
+        );
+
+        errorBox.classList.add(
+            "hidden"
+        );
+
+        try {
+
+            const bookings =
+                await fetchUserBookings();
+
+            allBookings =
+                bookings || [];
+
+            updateStats(allBookings);
+
+            renderBookings(allBookings);
+
+            loadingBox.classList.add(
+                "hidden"
+            );
+
+        } catch (error) {
+
+            loadingBox.classList.add(
+                "hidden"
+            );
+
+            errorBox.classList.remove(
+                "hidden"
+            );
+
+            errorBox.innerHTML = `
+                Failed to load bookings
+            `;
+
+        }
+
+    }
+
+    function updateStats(bookings) {
+
+        renderCount(
+            "#totalBookings",
+            bookings.length
+        );
+
+        const confirmed =
+            bookings.filter(b => {
+
+                return String(
+                    b.status || ""
+                ).toUpperCase()
+                .includes("CONFIRMED");
+
+            }).length;
+
+        const cancelled =
+            bookings.filter(b => {
+
+                return String(
+                    b.status || ""
+                ).toUpperCase()
+                .includes("CANCEL");
+
+            }).length;
+
+        renderCount(
+            "#confirmedBookings",
+            confirmed
+        );
+
+        renderCount(
+            "#cancelledBookings",
+            cancelled
+        );
+
+    }
+
+    function renderBookings(bookings) {
+
+        const container =
+            document.getElementById(
+                "bookingsContainer"
+            );
+
+        if (!bookings.length) {
+
+            container.innerHTML = `
+                <div class="no-data">
+
+                    <div class="empty-icon">
+                        🎟
+                    </div>
+
+                    No bookings found
+
+                </div>
+            `;
+
+            return;
+
+        }
+
+        container.innerHTML =
+            bookings.map(booking => {
+
+                const status =
+                    String(
+                        booking.status || ""
+                    ).toUpperCase();
+
+                const movieTitle =
+                    booking.movieTitle ||
+                    booking.show?.movie?.title ||
+                    "Movie";
+
+                const seats =
+                    booking.seatNumbers ||
+
+                    booking.seats?.map(
+                        seat => seat.seatNumber
+                    ) ||
+
+                    [];
+
+                return `
+
+                <div class="movie-card">
+
+                    <div class="movie-poster">
+
+                        🎟
+
+                    </div>
+
+                    <div class="movie-content">
+
+                        <div class="movie-title">
+
+                            ${escapeHtml(movieTitle)}
+
+                        </div>
+
+                        <div class="movie-tags">
+
+                            <span class="movie-tag">
+
+                                Booking #${booking.id}
+
+                            </span>
+
+                            <span class="movie-tag">
+
+                                ${formatCurrency(
+                                    booking.totalPrice || 0
+                                )}
+
+                            </span>
+
+                        </div>
+
+                        <div class="metrics-list mt-2">
+
+                            <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Status
+                                </span>
+
+                                <span>
+
+                                    ${buildStatusChip(status)}
+
+                                </span>
+
+                            </div>
+
+                            <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Seats
+                                </span>
+
+                                <span class="metric-value">
+
+                                    ${escapeHtml(
+                                        seats.join(", ")
+                                    )}
+
+                                </span>
+
+                            </div>
+
+                            <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Booking Time
+                                </span>
+
+                                <span class="metric-value">
+
+                                    ${formatDate(
+                                        booking.bookingTime
+                                    )}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="movie-actions mt-2">
+
+                            <button class="btn ticket-btn"
+                                    onclick="downloadTicketData(${booking.id})">
+
+                                🎟 Ticket
+
+                            </button>
+
+                            ${status !== "CANCELLED"
+                                ? `
+                                    <button class="btn cancel-btn"
+                                            onclick="cancelUserBooking(${booking.id})">
+
+                                        Cancel
+
+                                    </button>
+                                `
+                                : ""
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+            }).join("");
+
+    }
+
+    function filterBookings() {
+
+        const keyword =
+            document.getElementById(
+                "searchInput"
+            ).value
+            .trim()
+            .toLowerCase();
+
+        if (!keyword) {
+
+            renderBookings(allBookings);
+
+            return;
+
+        }
+
+        const filtered =
+            allBookings.filter(booking => {
+
+                const movie =
+                    String(
+                        booking.movieTitle ||
+                        booking.show?.movie?.title ||
+                        ""
+                    ).toLowerCase();
+
+                const status =
+                    String(
+                        booking.status || ""
+                    ).toLowerCase();
+
+                const id =
+                    String(
+                        booking.id || ""
+                    ).toLowerCase();
+
+                return (
+
+                    movie.includes(keyword)
+
+                    ||
+
+                    status.includes(keyword)
+
+                    ||
+
+                    id.includes(keyword)
+
+                );
+
+            });
+
+        renderBookings(filtered);
+
+    }
+
+    async function cancelUserBooking(id) {
+
+        const ok = confirm(
+            "Cancel this booking?"
+        );
+
+        if (!ok) return;
+
+        try {
+
+            await cancelBooking(id);
+
+            showSuccess(
+                "Booking cancelled successfully"
+            );
+
+            refreshBookings();
+
+        } catch (error) {
+
+            showError(
+                error.message
+            );
+
+        }
+
+    }
+
+    async function downloadTicketData(id) {
+
+        try {
+
+            const ticket =
+                await getTicket(id);
+
+            alert(
+                JSON.stringify(
+                    ticket,
+                    null,
+                    2
+                )
+            );
+
+        } catch (error) {
+
+            showError(
+                "Failed to load ticket"
+            );
+
+        }
+
+    }
+
+    function goMovies() {
+
+        window.location.href =
+            "movies.html";
+
+    }
+
+    async function refreshBookings() {
+
+        await loadBookings();
+
+    }
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        () => {
+
+            loadBookings();
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

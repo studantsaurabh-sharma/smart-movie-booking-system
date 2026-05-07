@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Movies | CineMagic
+    </title>
+
+    <link rel="stylesheet"
+          href="style.css" />
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <script defer
+            src="script.js"></script>
+
+</head>
+
+<body data-require-login="true">
+
+<!-- ORBS -->
+
+<div class="orb-bg">
+
+    <div class="orb orb-1"></div>
+
+    <div class="orb orb-2"></div>
+
+    <div class="orb orb-3"></div>
+
+</div>
+
+<!-- PAGE -->
+
+<div class="container">
+
+    <!-- NAVBAR -->
+
+    <nav class="top-navbar glass-card">
+
+        <div class="brand-area">
+
+            <div class="brand-logo">
+                🎬
+            </div>
+
+            <div>
+
+                <div class="brand-title">
+                    CineMagic
+                </div>
+
+                <div class="brand-subtitle">
+                    Smart Movie Booking Platform
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="nav-actions">
+
+            <div class="badge badge-info">
+
+                👋
+                <span data-user-name>
+                        User
+                    </span>
+
+            </div>
+
+            <div class="badge badge-warning hidden"
+                 data-admin-only>
+
+                ADMIN
+
+            </div>
+
+            <button class="btn btn-outline hidden"
+                    data-admin-only
+                    onclick="window.location.href='admin.html'">
+
+                Admin Panel
+
+            </button>
+
+            <button class="btn ticket-btn"
+                    onclick="window.location.href='my-bookings.html'">
+
+                My Bookings
+
+            </button>
+
+            <button class="btn cancel-btn"
+                    onclick="logout()">
+
+                Logout
+
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="dashboard-hero mt-3">
+
+        <div class="hero-panel">
+
+            <div class="hero-kicker">
+                NOW SHOWING
+            </div>
+
+            <div class="hero-title">
+
+                Experience Movies
+                Like Never Before
+
+            </div>
+
+            <div class="hero-desc">
+
+                Explore trending movies,
+                reserve seats instantly,
+                and enjoy a premium movie booking experience.
+
+            </div>
+
+            <div class="hero-actions">
+
+                <button class="btn btn-primary"
+                        onclick="scrollToMovies()">
+
+                    Browse Movies
+
+                </button>
+
+                <button class="btn btn-outline hidden"
+                        data-admin-only
+                        onclick="window.location.href='admin.html'">
+
+                    Open Admin
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-panel">
+
+            <div class="panel-title mb-2">
+
+                Platform Overview
+
+            </div>
+
+            <div class="metrics-list">
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Available Movies
+                        </span>
+
+                    <span class="metric-value"
+                          id="movieCountTop">
+
+                            0
+
+                        </span>
+
+                </div>
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Authentication
+                        </span>
+
+                    <span class="badge badge-success">
+
+                            JWT Enabled
+
+                        </span>
+
+                </div>
+
+                <div class="metric-row">
+
+                        <span class="metric-label">
+                            Booking Flow
+                        </span>
+
+                    <span class="badge badge-warning">
+
+                            Live
+
+                        </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SEARCH -->
+
+    <section class="panel mt-3">
+
+        <div class="panel-body">
+
+            <div class="search-bar">
+
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Search by title, genre, or language"
+                       oninput="filterMovies()">
+
+                <button class="btn btn-outline"
+                        onclick="refreshMovies()">
+
+                    Refresh
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MOVIES -->
+
+    <section class="panel mt-3"
+             id="moviesSection">
+
+        <div class="panel-head">
+
+            <div>
+
+                <div class="panel-title">
+                    Available Movies
+                </div>
+
+                <div class="panel-subtitle">
+                    Select your favorite movie and continue to booking
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="panel-body">
+
+            <!-- LOADING -->
+
+            <div id="loadingBox"
+                 class="loading-box">
+
+                Loading movies...
+
+            </div>
+
+            <!-- ERROR -->
+
+            <div id="errorBox"
+                 class="error-box hidden">
+
+            </div>
+
+            <!-- MOVIES GRID -->
+
+            <div class="movies-grid"
+                 id="moviesContainer">
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script>
+
+    let allMovies = [];
+
+    function scrollToMovies() {
+
+        document.getElementById(
+            "moviesSection"
+        ).scrollIntoView({
+
+            behavior: "smooth"
+
+        });
+
+    }
+
+    async function loadMovies() {
+
+        const loadingBox =
+            document.getElementById(
+                "loadingBox"
+            );
+
+        const errorBox =
+            document.getElementById(
+                "errorBox"
+            );
+
+        loadingBox.classList.remove(
+            "hidden"
+        );
+
+        errorBox.classList.add(
+            "hidden"
+        );
+
+        try {
+
+            const movies =
+                await fetchMovies();
+
+            allMovies =
+                movies || [];
+
+            renderCount(
+                "#movieCountTop",
+                allMovies.length
+            );
+
+            renderMovies(allMovies);
+
+            loadingBox.classList.add(
+                "hidden"
+            );
+
+        } catch (error) {
+
+            loadingBox.classList.add(
+                "hidden"
+            );
+
+            errorBox.classList.remove(
+                "hidden"
+            );
+
+            errorBox.innerHTML = `
+                Failed to load movies.
+            `;
+
+        }
+
+    }
+
+    function renderMovies(movies) {
+
+        const container =
+            document.getElementById(
+                "moviesContainer"
+            );
+
+        if (!movies.length) {
+
+            container.innerHTML = `
+                <div class="no-data">
+
+                    <div class="empty-icon">
+                        🎬
+                    </div>
+
+                    No movies found
+
+                </div>
+            `;
+
+            return;
+
+        }
+
+        container.innerHTML =
+            movies.map(movie => `
+
+            <div class="movie-card">
+
+                <div class="movie-poster">
+
+                    🎥
+
+                </div>
+
+                <div class="movie-content">
+
+                    <div class="movie-title">
+
+                        ${escapeHtml(movie.title || "Untitled")}
+
+                    </div>
+
+                    <div class="movie-tags">
+
+                        <span class="movie-tag">
+                            ${escapeHtml(movie.genre || "N/A")}
+                        </span>
+
+                        <span class="movie-tag">
+                            ${escapeHtml(movie.language || "N/A")}
+                        </span>
+
+                        <span class="movie-tag">
+                            ${movie.duration || 0} min
+                        </span>
+
+                    </div>
+
+                    <div class="movie-description">
+
+                        ${shortText(movie.description || "No description available", 120)}
+
+                    </div>
+
+                    <div class="movie-actions">
+
+                        <button class="btn btn-primary"
+                                onclick="bookMovie(${movie.id})">
+
+                            Book Now
+
+                        </button>
+
+                        <button class="btn btn-outline hidden"
+                                data-admin-only
+                                onclick="openMovieAdmin(${movie.id})">
+
+                            Manage
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `).join("");
+
+        initAuthUI();
+
+    }
+
+    function bookMovie(movieId) {
+
+        saveSelectedMovie(movieId);
+
+        window.location.href =
+            "shows.html";
+
+    }
+
+    function openMovieAdmin(movieId) {
+
+        localStorage.setItem(
+            "adminMovieId",
+            movieId
+        );
+
+        window.location.href =
+            "admin-movies.html";
+
+    }
+
+    function filterMovies() {
+
+        const keyword =
+            document.getElementById(
+                "searchInput"
+            ).value
+            .trim()
+            .toLowerCase();
+
+        if (!keyword) {
+
+            renderMovies(allMovies);
+
+            return;
+
+        }
+
+        const filtered =
+            allMovies.filter(movie => {
+
+                return (
+
+                    (movie.title || "")
+                    .toLowerCase()
+                    .includes(keyword)
+
+                    ||
+
+                    (movie.genre || "")
+                    .toLowerCase()
+                    .includes(keyword)
+
+                    ||
+
+                    (movie.language || "")
+                    .toLowerCase()
+                    .includes(keyword)
+
+                );
+
+            });
+
+        renderMovies(filtered);
+
+    }
+
+    async function refreshMovies() {
+
+        await loadMovies();
+
+    }
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        () => {
+
+            loadMovies();
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

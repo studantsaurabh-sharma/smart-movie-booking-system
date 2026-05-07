@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0" />
+
+  <title>
+    Admin Bookings | CineMagic
+  </title>
+
+  <link rel="stylesheet"
+        href="style.css" />
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+  <script defer
+          src="script.js"></script>
+
+</head>
+
+<body data-require-admin="true">
+
+<!-- ORBS -->
+
+<div class="orb-bg">
+
+  <div class="orb orb-1"></div>
+
+  <div class="orb orb-2"></div>
+
+  <div class="orb orb-3"></div>
+
+</div>
+
+<!-- PAGE -->
+
+<div class="container">
+
+  <div class="page-shell">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <div class="sidebar-header">
+
+        <div class="sidebar-title">
+          🎬 CineMagic
+        </div>
+
+        <div class="sidebar-subtitle">
+          Booking Management
+        </div>
+
+      </div>
+
+      <div class="sidebar-nav">
+
+        <a href="admin.html"
+           class="sidebar-link">
+
+                        <span>
+                            📊 Dashboard
+                        </span>
+
+        </a>
+
+        <a href="admin-users.html"
+           class="sidebar-link">
+
+                        <span>
+                            👥 Users
+                        </span>
+
+        </a>
+
+        <a href="admin-bookings.html"
+           class="sidebar-link active">
+
+                        <span>
+                            🎟 Bookings
+                        </span>
+
+        </a>
+
+        <a href="admin-movies.html"
+           class="sidebar-link">
+
+                        <span>
+                            🎬 Movies
+                        </span>
+
+        </a>
+
+        <a href="admin-shows.html"
+           class="sidebar-link">
+
+                        <span>
+                            📅 Shows
+                        </span>
+
+        </a>
+
+        <a href="movies.html"
+           class="sidebar-link">
+
+                        <span>
+                            🌐 Public Site
+                        </span>
+
+        </a>
+
+      </div>
+
+      <div class="sidebar-footer">
+
+        Logged in as:
+        <strong data-user-name>
+          Admin
+        </strong>
+
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="content-shell">
+
+      <!-- HERO -->
+
+      <section class="dashboard-hero">
+
+        <div class="hero-panel">
+
+          <div class="hero-kicker">
+            BOOKINGS MANAGEMENT
+          </div>
+
+          <div class="hero-title">
+            Manage Movie Bookings
+          </div>
+
+          <div class="hero-desc">
+
+            View all movie bookings, monitor payment status,
+            track seats, and cancel invalid bookings.
+
+          </div>
+
+          <div class="hero-actions">
+
+            <button class="btn btn-primary"
+                    onclick="refreshBookings()">
+
+              Refresh Bookings
+
+            </button>
+
+            <button class="btn btn-outline"
+                    onclick="window.location.href='admin.html'">
+
+              Dashboard
+
+            </button>
+
+            <button class="btn cancel-btn"
+                    onclick="logout()">
+
+              Logout
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="hero-panel">
+
+          <div class="panel-title mb-2">
+
+            Admin Information
+
+          </div>
+
+          <div class="metrics-list">
+
+            <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Admin
+                                </span>
+
+              <span class="metric-value"
+                    data-user-name>
+
+                                    Admin
+
+                                </span>
+
+            </div>
+
+            <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Access
+                                </span>
+
+              <span class="badge badge-success">
+
+                                    Full Access
+
+                                </span>
+
+            </div>
+
+            <div class="metric-row">
+
+                                <span class="metric-label">
+                                    Backend
+                                </span>
+
+              <span class="badge badge-warning">
+
+                                    Connected
+
+                                </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- STATS -->
+
+      <section class="stats-grid">
+
+        <div class="stat-card">
+
+          <div class="stat-label">
+            Total Bookings
+          </div>
+
+          <div class="stat-value"
+               id="totalBookings">
+
+            0
+
+          </div>
+
+          <div class="stat-meta">
+            Total system bookings
+          </div>
+
+          <div class="stat-accent">
+            🎟 Tickets
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-label">
+            Confirmed
+          </div>
+
+          <div class="stat-value"
+               id="confirmedBookings">
+
+            0
+
+          </div>
+
+          <div class="stat-meta">
+            Successful bookings
+          </div>
+
+          <div class="stat-accent">
+            ✅ Confirmed
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-label">
+            Cancelled
+          </div>
+
+          <div class="stat-value"
+               id="cancelledBookings">
+
+            0
+
+          </div>
+
+          <div class="stat-meta">
+            Cancelled bookings
+          </div>
+
+          <div class="stat-accent">
+            ❌ Cancelled
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <div class="stat-label">
+            Revenue
+          </div>
+
+          <div class="stat-value"
+               id="totalRevenue">
+
+            ₹0
+
+          </div>
+
+          <div class="stat-meta">
+            Total booking revenue
+          </div>
+
+          <div class="stat-accent">
+            💰 Revenue
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- BOOKINGS TABLE -->
+
+      <section class="panel mt-3">
+
+        <div class="panel-head">
+
+          <div>
+
+            <div class="panel-title">
+              All Bookings
+            </div>
+
+            <div class="panel-subtitle">
+              Manage customer bookings and payments
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="panel-body">
+
+          <!-- SEARCH -->
+
+          <div class="search-bar">
+
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search bookings..."
+                   oninput="filterBookings()">
+
+            <button class="btn btn-outline"
+                    onclick="refreshBookings()">
+
+              Refresh
+
+            </button>
+
+          </div>
+
+          <!-- TABLE -->
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+              <tr>
+
+                <th>
+                  ID
+                </th>
+
+                <th>
+                  User
+                </th>
+
+                <th>
+                  Movie
+                </th>
+
+                <th>
+                  Seats
+                </th>
+
+                <th>
+                  Amount
+                </th>
+
+                <th>
+                  Status
+                </th>
+
+                <th>
+                  Payment
+                </th>
+
+                <th>
+                  Actions
+                </th>
+
+              </tr>
+
+              </thead>
+
+              <tbody id="bookingsTableBody">
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</div>
+
+<!-- SCRIPT -->
+
+<script>
+
+  let allBookings = [];
+
+  async function refreshBookings() {
+
+      try {
+
+          const bookings =
+              await fetchAllBookings();
+
+          allBookings =
+              bookings || [];
+
+          renderBookings(allBookings);
+
+          updateStats(allBookings);
+
+      } catch (error) {
+
+          showError(
+              error.message || "Failed to load bookings"
+          );
+
+      }
+
+  }
+
+  function updateStats(bookings) {
+
+      renderCount(
+          "#totalBookings",
+          bookings.length
+      );
+
+      const confirmed =
+          bookings.filter(b => {
+
+              return String(b.status || "")
+                  .toUpperCase()
+                  .includes("CONFIRMED");
+
+          }).length;
+
+      const cancelled =
+          bookings.filter(b => {
+
+              return String(b.status || "")
+                  .toUpperCase()
+                  .includes("CANCEL");
+
+          }).length;
+
+      let revenue = 0;
+
+      bookings.forEach(b => {
+
+          revenue += Number(
+              b.totalPrice || 0
+          );
+
+      });
+
+      renderCount(
+          "#confirmedBookings",
+          confirmed
+      );
+
+      renderCount(
+          "#cancelledBookings",
+          cancelled
+      );
+
+      setText(
+          "#totalRevenue",
+          formatCurrency(revenue)
+      );
+
+  }
+
+  function renderBookings(bookings) {
+
+      const tableBody =
+          document.getElementById(
+              "bookingsTableBody"
+          );
+
+      if (!bookings.length) {
+
+          tableBody.innerHTML = `
+              <tr>
+                  <td colspan="8"
+                      style="text-align:center; padding:2rem;">
+
+                      No bookings found
+
+                  </td>
+              </tr>
+          `;
+
+          return;
+
+      }
+
+      tableBody.innerHTML =
+          bookings.map(booking => {
+
+              const status =
+                  String(
+                      booking.status || ""
+                  ).toUpperCase();
+
+              const seats =
+                  booking.seats
+                  ?.map(seat => {
+
+                      return seat.seatNumber;
+
+                  })
+                  .join(", ") || "N/A";
+
+              const userName =
+                  booking.user?.name ||
+                  booking.userName ||
+                  "N/A";
+
+              const movieTitle =
+                  booking.show?.movie?.title ||
+                  booking.movieTitle ||
+                  "N/A";
+
+              return `
+
+              <tr>
+
+                  <td>
+                      #${booking.id || "-"}
+                  </td>
+
+                  <td>
+                      ${escapeHtml(userName)}
+                  </td>
+
+                  <td>
+                      ${escapeHtml(movieTitle)}
+                  </td>
+
+                  <td>
+                      ${escapeHtml(seats)}
+                  </td>
+
+                  <td>
+                      ${formatCurrency(
+                          booking.totalPrice || 0
+                      )}
+                  </td>
+
+                  <td>
+
+                      ${buildStatusChip(status)}
+
+                  </td>
+
+                  <td>
+
+                      ${booking.paymentTime
+                          ? `<span class="table-chip chip-success">PAID</span>`
+                          : `<span class="table-chip chip-warning">PENDING</span>`
+                      }
+
+                  </td>
+
+                  <td>
+
+                      <div class="table-actions">
+
+                          <button class="btn cancel-btn"
+                                  onclick="cancelBookingByAdmin(${booking.id})">
+
+                              Cancel
+
+                          </button>
+
+                      </div>
+
+                  </td>
+
+              </tr>
+
+          `;
+
+          }).join("");
+
+  }
+
+  function filterBookings() {
+
+      const query =
+          document.getElementById(
+              "searchInput"
+          ).value.toLowerCase();
+
+      if (!query) {
+
+          renderBookings(allBookings);
+
+          return;
+
+      }
+
+      const filtered =
+          allBookings.filter(booking => {
+
+              const userName =
+                  booking.user?.name ||
+                  booking.userName ||
+                  "";
+
+              const movieTitle =
+                  booking.show?.movie?.title ||
+                  booking.movieTitle ||
+                  "";
+
+              return (
+
+                  String(booking.id || "")
+                  .toLowerCase()
+                  .includes(query)
+
+                  ||
+
+                  userName
+                  .toLowerCase()
+                  .includes(query)
+
+                  ||
+
+                  movieTitle
+                  .toLowerCase()
+                  .includes(query)
+
+                  ||
+
+                  String(booking.status || "")
+                  .toLowerCase()
+                  .includes(query)
+
+              );
+
+          });
+
+      renderBookings(filtered);
+
+  }
+
+  async function cancelBookingByAdmin(id) {
+
+      const ok = confirm(
+          "Cancel this booking?"
+      );
+
+      if (!ok) return;
+
+      try {
+
+          await cancelBooking(id);
+
+          showSuccess(
+              "Booking cancelled"
+          );
+
+          refreshBookings();
+
+      } catch (error) {
+
+          showError(
+              error.message
+          );
+
+      }
+
+  }
+
+  document.addEventListener(
+      "DOMContentLoaded",
+      () => {
+
+          refreshBookings();
+
+      }
+  );
+
+</script>
+
+</body>
+
+</html>
